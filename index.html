@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Power | Meliodas Software</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #050711;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+header {
+    padding: 25px 6%;
+    border-bottom: 1px solid #19304c;
+    letter-spacing: 4px;
+    color: #79baff;
+    font-size: 13px;
+}
+
+main {
+    text-align: center;
+    padding: 65px 20px;
+    background: radial-gradient(
+        ellipse at top,
+        #12356b55,
+        transparent 65%
+    );
+}
+
+.atom {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    margin: 0 auto 35px;
+    display: grid;
+    place-items: center;
+}
+
+.orbit {
+    position: absolute;
+    width: 180px;
+    height: 70px;
+    border: 2px solid #49aaff;
+    border-radius: 50%;
+    box-shadow: 0 0 18px #168aff88;
+    animation: spin 8s linear infinite;
+}
+
+.orbit:nth-child(2) {
+    animation-delay: -2.6s;
+}
+
+.orbit:nth-child(3) {
+    animation-delay: -5.3s;
+}
+
+.core {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e1faff;
+    box-shadow: 0 0 45px 15px #0088ff;
+    animation: pulse 2s infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 65px 22px #0088ff;
+    }
+}
+
+.version {
+    color: #63b3ff;
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 80px);
+    margin: 20px 0;
+    letter-spacing: 4px;
+    background: linear-gradient(
+        90deg, white, #459dff, white
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.slogan {
+    color: #a2b9d8;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.download {
+    display: inline-block;
+    margin: 35px 0 15px;
+    padding: 20px 45px;
+    background: linear-gradient(
+        120deg, #12439b, #168aff
+    );
+    color: white;
+    border: 1px solid #63b3ff;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 0 30px #168aff55;
+    animation: glow 3s infinite;
+}
+
+@keyframes glow {
+    50% {
+        box-shadow: 0 0 45px #168affaa;
+    }
+}
+
+.compatibility {
+    color: #809ab9;
+    font-size: 13px;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 65px auto 0;
+}
+
+.feature {
+    flex: 1 1 220px;
+    padding: 30px 20px;
+    background: #0c1729cc;
+    border: 1px solid #234b79;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-8px);
+    border-color: #49aaff;
+    box-shadow: 0 0 25px #168aff44;
+}
+
+.symbol {
+    color: #63b3ff;
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.feature p {
+    color: #8ea6c5;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+.updates {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 25px;
+    background: #0c1729cc;
+    border: 1px solid #234b79;
+    border-radius: 15px;
+    line-height: 1.8;
+}
+
+.updates h2 {
+    color: #63b3ff;
+    margin-bottom: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #19304c;
+    color: #809ab9;
+    font-size: 13px;
+    line-height: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>MELODIAS SOFTWARE</header>
+
+<main>
+
+    <div class="atom">
+        <div class="orbit"></div>
+        <div class="orbit"></div>
+        <div class="orbit"></div>
+        <div class="core"></div>
+    </div>
+
+    <div class="version">VERSION 1.5</div>
+
+    <h1>QUANTUM POWER</h1>
+
+    <p class="slogan">
+        O futuro do controle está em suas mãos.
+    </p>
+
+    <button class="download" disabled>
+        ↓ DOWNLOAD EM BREVE
+    </button>
+
+    <p class="compatibility">
+        Windows 10 / 11 • 64 bits<br>
+        Compatibilidade em fase de testes
+    </p>
+
+    <section class="features">
+
+        <div class="feature">
+            <div class="symbol">⏻</div>
+            <h2>Desligamento</h2>
+            <p>Controle o desligamento do seu computador.</p>
+        </div>
+
+        <div class="feature">
+            <div class="symbol">↻</div>
+            <h2>Reinicialização</h2>
+            <p>Reinicie seu sistema com praticidade.</p>
+        </div>
+
+        <div class="feature">
+            <div class="symbol">⚡</div>
+            <h2>Praticidade</h2>
+            <p>Uma interface moderna e intuitiva.</p>
+        </div>
+
+    </section>
+
+    <section class="updates">
+        <h2>Histórico de atualizações</h2>
+        <strong>Quantum Power — Versão 1.5</strong>
+        <p>Preparação da primeira versão pública.</p>
+        <p>Instalador em fase de testes.</p>
+    </section>
+
+</main>
+
+<footer>
+    DESENVOLVIDO POR MELODIAS<br>
+    © 2026 Meliodas Software
+</footer>
+
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+const mouse = { x: -1000, y: -1000 };
+let particles = [];
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+window.addEventListener("mousemove", e => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+});
+
+window.addEventListener("mouseout", () => {
+    mouse.x = -1000;
+    mouse.y = -1000;
+});
+
+for (let i = 0; i < 100; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.5,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6
+    });
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "#49aaff";
+        ctx.fill();
+
+        const distance = Math.hypot(
+            p.x - mouse.x,
+            p.y - mouse.y
+        );
+
+        if (distance < 140) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle =
+                `rgba(50,150,255,${1-distance/140})`;
+            ctx.stroke();
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+if (!window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches) {
+    animate();
+}
+</script>
+
+</body>
+</html>
