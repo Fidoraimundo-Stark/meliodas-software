@@ -24,8 +24,13 @@ body {
 canvas {
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     pointer-events: none;
+}
+
+header, main, footer {
+    position: relative;
+    z-index: 1;
 }
 
 header {
@@ -53,6 +58,7 @@ main {
     margin: 0 auto 35px;
     display: grid;
     place-items: center;
+    animation: float 4s ease-in-out infinite;
 }
 
 .orbit {
@@ -87,6 +93,12 @@ main {
     to { transform: rotate(360deg); }
 }
 
+@keyframes float {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
 @keyframes pulse {
     50% {
         box-shadow: 0 0 65px 22px #0088ff;
@@ -118,6 +130,7 @@ h1 {
 }
 
 .download {
+    position: relative;
     display: inline-block;
     margin: 35px 0 15px;
     padding: 20px 45px;
@@ -129,8 +142,55 @@ h1 {
     border-radius: 12px;
     font-size: 16px;
     font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    overflow: hidden;
     box-shadow: 0 0 30px #168aff55;
     animation: glow 3s infinite;
+    transition: 0.3s;
+}
+
+.download:hover {
+    transform: scale(1.08);
+    background: linear-gradient(
+        120deg, #168aff, #00aaff
+    );
+}
+
+.download:active {
+    transform: scale(0.96);
+}
+
+.download:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 5px;
+}
+
+.download::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff55,
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: shine 4s infinite;
+    pointer-events: none;
+}
+
+@keyframes shine {
+    0%, 40% {
+        left: -100%;
+    }
+    80%, 100% {
+        left: 150%;
+    }
 }
 
 @keyframes glow {
@@ -142,6 +202,19 @@ h1 {
 .compatibility {
     color: #809ab9;
     font-size: 13px;
+    line-height: 1.8;
+}
+
+.release-link {
+    display: inline-block;
+    color: #63b3ff;
+    font-size: 13px;
+    margin-top: 12px;
+    text-decoration: none;
+}
+
+.release-link:hover {
+    text-decoration: underline;
 }
 
 .features {
@@ -172,6 +245,12 @@ h1 {
     color: #63b3ff;
     font-size: 42px;
     margin-bottom: 18px;
+    transition: 0.3s;
+}
+
+.feature:hover .symbol {
+    transform: scale(1.2);
+    text-shadow: 0 0 20px #168aff;
 }
 
 .feature p {
@@ -215,7 +294,7 @@ footer {
 
 <body>
 
-<canvas id="particles"></canvas>
+<canvas id="particles" aria-hidden="true"></canvas>
 
 <header>MELODIAS SOFTWARE</header>
 
@@ -236,14 +315,21 @@ footer {
         O futuro do controle está em suas mãos.
     </p>
 
-    <button class="download" disabled>
-        ↓ DOWNLOAD EM BREVE
-    </button>
+    <a class="download"
+       href="https://github.com/fidoraimundo-stark/meliodas-software/releases/download/v1.5/LIGA_DESLIGA4.exe">
+        ↓ BAIXAR AGORA
+    </a>
 
     <p class="compatibility">
         Windows 10 / 11 • 64 bits<br>
+        Versão 1.5 • 12,5 MB<br>
         Compatibilidade em fase de testes
     </p>
+
+    <a class="release-link"
+       href="https://github.com/fidoraimundo-stark/meliodas-software/releases/tag/v1.5">
+        Ver publicação oficial no GitHub ↗
+    </a>
 
     <section class="features">
 
@@ -270,8 +356,9 @@ footer {
     <section class="updates">
         <h2>Histórico de atualizações</h2>
         <strong>Quantum Power — Versão 1.5</strong>
-        <p>Preparação da primeira versão pública.</p>
-        <p>Instalador em fase de testes.</p>
+        <p>Primeira versão pública disponibilizada.</p>
+        <p>Download disponível pelo GitHub.</p>
+        <p>Compatibilidade em fase de testes.</p>
     </section>
 
 </main>
@@ -301,7 +388,12 @@ window.addEventListener("mousemove", e => {
     mouse.y = e.clientY;
 });
 
-window.addEventListener("mouseout", () => {
+document.addEventListener("mouseleave", () => {
+    mouse.x = -1000;
+    mouse.y = -1000;
+});
+
+window.addEventListener("blur", () => {
     mouse.x = -1000;
     mouse.y = -1000;
 });
@@ -338,12 +430,12 @@ function animate() {
             p.y - mouse.y
         );
 
-        if (distance < 140) {
+        if (distance < 160) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(mouse.x, mouse.y);
             ctx.strokeStyle =
-                `rgba(50,150,255,${1-distance/140})`;
+                `rgba(50,150,255,${1-distance/160})`;
             ctx.stroke();
         }
     }
