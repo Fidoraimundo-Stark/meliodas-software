@@ -3,31 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quantum Power | Meliodas Software</title>
+<title>Quantum Power 2.0 em testes | Meliodas Software</title>
+<meta name="description" content="Conheça o monitor de energia Quantum Power 2.0 para Windows, em testes, ou baixe a versão 1.5 para desligar e reiniciar o PC.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#050711;color:white;font-family:Arial,sans-serif}canvas{position:fixed;inset:0;z-index:0;pointer-events:none}header,main,footer{position:relative;z-index:1}header{padding:25px 6%;border-bottom:1px solid #19304c;letter-spacing:4px;color:#63b3ff;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}main{text-align:center;padding:65px 20px;background:radial-gradient(ellipse at top,#12356b55,transparent 65%)}.atom{position:relative;width:190px;height:190px;margin:0 auto 35px;display:grid;place-items:center;animation:float 4s ease-in-out infinite}.orbit{position:absolute;width:180px;height:70px;border:2px solid #49aaff;border-radius:50%;box-shadow:0 0 18px #168aff88;animation:spin 8s linear infinite}.orbit:nth-child(2){animation-delay:-2.6s}.orbit:nth-child(3){animation-delay:-5.3s}.core{width:28px;height:28px;border-radius:50%;background:#e1faff;box-shadow:0 0 45px 15px #0088ff;animation:pulse 2s infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-12px)}}@keyframes pulse{50%{box-shadow:0 0 65px 22px #0088ff}}.version{color:#63b3ff;font-size:12px;letter-spacing:5px}h1{font-size:clamp(35px,8vw,80px);margin:20px 0;background:linear-gradient(90deg,white,#459dff,white);background-clip:text;color:transparent}p{color:#a2b9d8;line-height:1.6}.download{position:relative;overflow:hidden;display:inline-block;margin:35px 0 15px;padding:20px 45px;background:linear-gradient(120deg,#12439b,#168aff);border:1px solid #63dfff;border-radius:12px;color:white;text-decoration:none;font-weight:bold;box-shadow:0 0 30px #168aff88;animation:glow 3s infinite;transition:.3s}.download:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-100%);animation:shine 4s infinite;pointer-events:none}.download:hover{transform:scale(1.08);box-shadow:0 0 55px #00cfff}.download:active{transform:scale(.96)}@keyframes glow{50%{box-shadow:0 0 45px #168affaa}}@keyframes shine{60%,100%{transform:translateX(100%)}}.release-link{color:#79cfff}.features{display:flex;flex-wrap:wrap;gap:20px;max-width:1000px;margin:65px auto 0}.feature{position:relative;overflow:hidden;flex:1 1 220px;padding:30px 20px;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#168aff33,transparent 75%),#0c1729ed;border:1px solid #234b79;border-radius:15px;box-shadow:0 0 25px #168aff33;transition:.3s}.feature:hover{transform:translateY(-8px);border-color:#63dfff;box-shadow:0 0 15px #00cfff88,0 0 50px #168aff88,inset 0 0 25px #168aff33}.feature:before{content:'';position:absolute;left:0;right:0;top:-40%;height:35%;background:linear-gradient(transparent,#00cfff33,transparent);pointer-events:none}.feature:hover:before{animation:scan 1.5s linear infinite}@keyframes scan{to{top:110%}}.symbol{width:42px;height:42px;color:#63b3ff;filter:drop-shadow(0 0 8px #168aff);transition:.3s}.feature:hover .symbol{transform:scale(1.15)}.updates{max-width:800px;margin:50px auto 0;padding:25px;background:#0c1729cc;border:1px solid #234b79;border-radius:15px}.audio{background:#0c1729;color:#79cfff;border:1px solid #234b79;border-radius:8px;padding:10px 15px;cursor:pointer}.audio:hover{border-color:#63dfff}footer{text-align:center;padding:30px;border-top:1px solid #19304c;color:#7899bd;font-size:12px;letter-spacing:2px}a:focus-visible,button:focus-visible{outline:2px solid #7ff;outline-offset:5px}.status{font-size:12px;min-height:20px}@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+
+body{font-family:"Segoe UI",Arial,sans-serif}
+header{padding:18px max(5%,(100% - 1140px)/2);font-size:13px;background:#050711ca}
+nav,.brand,.actions,.old,.summary{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav,.actions{font-size:15px;letter-spacing:0}
+a{color:#8dd9ff;text-underline-offset:5px}
+nav a,.actions a{text-decoration:none}
+nav a:hover,.actions a:hover{text-decoration:underline}
+.brand{gap:10px;flex-wrap:nowrap}.mark{width:50px;height:50px}
+.atom{transform-origin:top left;scale:.26;animation:none;margin:0}
+main{padding:0 5% 48px;background:radial-gradient(ellipse at 74% 15%,#14387266,transparent 54%)}
+.hero,.old,.features,.section{max-width:1140px;margin:auto;text-align:left}
+.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:5%;align-items:center;padding:78px 0}
+.version,.eyebrow{color:#77d7ff;font-size:12px;letter-spacing:2px;font-weight:700}
+.version:before{content:"";display:inline-block;background:#48e7c0;width:8px;height:8px;border-radius:50%;box-shadow:0 0 11px #48e7c0;margin-right:10px}
+h1{font-size:clamp(54px,6.6vw,92px);line-height:.99;letter-spacing:-.055em;color:#f4f8ff;background:none;margin:22px 0}
+h1 span{color:#63b8ff}p{color:#bbcee5;margin:10px 0}
+.lead{font-size:18px;max-width:440px}.actions{margin-top:28px}
+.primary,.download{border:1px solid #54baff;background:linear-gradient(120deg,#1348b2,#0664bf);padding:14px 20px;border-radius:11px;color:white;font-weight:700;margin:0}
+figure{margin:0;background:linear-gradient(145deg,#101e34,#071021);border:1px solid #325a85;border-radius:22px;padding:22px;box-shadow:0 22px 85px #006cfa27}
+figcaption,.charts>div{font-size:14px}
+figcaption{display:flex;justify-content:space-between;gap:10px;color:#a9c8e9}
+.summary{padding:24px 0;justify-content:center;gap:8%}
+.ring{display:grid;place-content:center;text-align:center;border-radius:50%;width:136px;aspect-ratio:1;background:radial-gradient(closest-side,#0b172a 86%,transparent 88%),conic-gradient(from 220deg,#4fe2bb 0 25deg,#21456b 25deg 280deg,transparent 280deg)}
+.ring strong{font-size:30px;color:#4fe2bb}.ring small{color:#b9d5ef}
+.summary p{font-size:14px}.summary b{display:block;color:white;font-size:21px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.charts>div{padding:12px;border:1px solid #233c58;border-radius:11px;background:#0c1729}.charts strong{float:right}.charts svg{display:block;width:100%;margin-top:8px}
+.section{border-top:1px solid #233756;padding-top:38px}.features{margin:20px auto 36px}.feature{padding:24px;box-shadow:none}.feature h3{font-size:21px;margin:12px 0 6px}.feature p{margin:0}.symbol{width:32px;height:32px}
+.old{justify-content:space-between;background:#0b1628;border:1px solid #244975;border-radius:18px;padding:26px}.old h2{margin:7px 0}.old p{margin:0}.download{display:block;text-align:center;margin-bottom:10px;animation:none}.download:hover{transform:translateY(-2px)}.old aside{text-align:center;font-size:14px}
+footer{line-height:2;color:#acc7e7;letter-spacing:1px}.status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:35px;padding:44px 0}.hero,.section,.features,.old{max-width:610px}.lead{max-width:none}nav{gap:14px}.old aside{width:100%}}
+@media(max-width:550px){header{gap:8px;letter-spacing:2px}nav{width:100%;justify-content:space-between;font-size:14px;gap:6px}.audio{padding:8px}.actions{gap:15px;font-size:14px}figure{padding:12px}.charts>div{padding:8px;font-size:12px}.summary{gap:12px}.ring{width:108px}.ring strong{font-size:23px}.summary p,figcaption{font-size:12px}.summary b{font-size:16px}.version{font-size:11px;letter-spacing:1px}.old{padding:18px}.features{gap:12px}.feature{flex-basis:100%}}
 </style>
 </head>
 <body>
 <canvas id="particles" aria-hidden="true"></canvas>
-<header><strong>MELODIAS SOFTWARE</strong><button class="audio" id="audio" aria-pressed="false">🔇 Ativar áudio</button></header>
+<header><div class="brand"><div class="mark"><div class="atom" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="orbit"></div><div class="core"></div></div></div><strong>MELODIAS SOFTWARE</strong></div>
+<nav aria-label="Menu"><a href="#recursos">Recursos</a><a href="#baixar">Baixar 1.5</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Suporte</a><button class="audio" id="audio" aria-pressed="false">🔇 Ativar áudio</button></nav></header>
 <main>
-<div class="atom" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="orbit"></div><div class="core"></div></div>
-<div class="version">VERSION 1.5</div>
-<h1>QUANTUM POWER</h1>
-<p>O futuro do controle está em suas mãos.</p>
-<a class="download" id="download" href="https://github.com/fidoraimundo-stark/meliodas-software/releases/download/v1.5/LIGA_DESLIGA4.exe">↓ BAIXAR QUANTUM POWER</a>
-<p>Windows 10 / 11 • 64 bits<br>Versão 1.5 • 12,5 MB<br>Compatibilidade em testes</p>
-<a class="release-link" href="https://github.com/fidoraimundo-stark/meliodas-software/releases/tag/v1.5">Ver lançamento no GitHub</a>
-<p class="status" id="status" aria-live="polite"></p>
-<section class="features" aria-label="Recursos">
-<article class="feature"><svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg><h2>Desligamento</h2><p>Controle de energia do seu computador.</p></article>
-<article class="feature"><svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5"/></svg><h2>Reinicialização</h2><p>Reinicie o sistema com praticidade.</p></article>
-<article class="feature"><svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 11-13h-8z"/></svg><h2>Praticidade</h2><p>Interface intuitiva e futurista.</p></article>
+<section class="hero">
+<div><div class="version">RC 3.3 EM TESTES · WINDOWS X64</div>
+<h1>Quantum<br>Power <span>2.0</span></h1>
+<p class="lead">Acompanhe a potência e a temperatura da CPU e da GPU. Veja como o uso do seu PC muda a estimativa da conta de luz.</p>
+<p>A versão 2.0 ainda não está disponível para download.</p>
+<div class="actions"><a class="primary" href="#recursos">Conhecer a versão 2.0 ↓</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/GUIA.md">Ler o guia ↗</a></div></div>
+<figure><figcaption><b>Prévia do painel</b><span>Dados de exemplo</span></figcaption>
+<div class="summary"><div class="ring"><strong>76 W</strong><small>Sistema estimado</small></div><p>Carga estimada da fonte<b>8,9% de 850 W</b>CPU 35 °C · GPU 39 °C</p></div>
+<div class="charts"><div style="color:#51ceff"><b>CPU</b><strong>22 W</strong><svg viewBox="0 0 200 58" aria-hidden="true"><defs><linearGradient id="g0" x2="0" y2="1"><stop stop-color="#51ceff" stop-opacity=".35"/><stop offset="1" stop-color="#51ceff" stop-opacity="0"/></linearGradient></defs><path d="M0 14H200M0 34H200M0 54H200" stroke="#273c56" stroke-dasharray="3 4"/><polygon points="0,58 0,46 17,39 27,43 40,14 51,33 64,29 78,42 95,20 110,38 130,41 145,34 161,9 174,28 188,31 200,25 200,58" fill="url(#g0)"/><polyline points="0,46 17,39 27,43 40,14 51,33 64,29 78,42 95,20 110,38 130,41 145,34 161,9 174,28 188,31 200,25" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+<div style="color:#a496ff"><b>GPU</b><strong>14 W</strong><svg viewBox="0 0 200 58" aria-hidden="true"><defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#a496ff" stop-opacity=".35"/><stop offset="1" stop-color="#a496ff" stop-opacity="0"/></linearGradient></defs><path d="M0 14H200M0 34H200M0 54H200" stroke="#273c56" stroke-dasharray="3 4"/><polygon points="0,58 0,38 19,37 31,23 46,32 59,29 72,33 84,31 99,18 115,31 133,36 147,28 161,31 178,20 191,30 200,31 200,58" fill="url(#g1)"/><polyline points="0,38 19,37 31,23 46,32 59,29 72,33 84,31 99,18 115,31 133,36 147,28 161,31 178,20 191,30 200,31" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+<div style="color:#45e6bd"><b>Sistema</b><strong>76 W</strong><svg viewBox="0 0 200 58" aria-hidden="true"><defs><linearGradient id="g2" x2="0" y2="1"><stop stop-color="#45e6bd" stop-opacity=".35"/><stop offset="1" stop-color="#45e6bd" stop-opacity="0"/></linearGradient></defs><path d="M0 14H200M0 34H200M0 54H200" stroke="#273c56" stroke-dasharray="3 4"/><polygon points="0,58 0,39 17,36 29,32 40,12 55,27 70,35 82,38 98,14 117,32 131,37 148,30 161,11 174,23 188,28 200,25 200,58" fill="url(#g2)"/><polyline points="0,39 17,36 29,32 40,12 55,27 70,35 82,38 98,14 117,32 131,37 148,30 161,11 174,23 188,28 200,25" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+<div style="color:#ffbf64"><b>Tomada</b><strong>87,4 W</strong><svg viewBox="0 0 200 58" aria-hidden="true"><defs><linearGradient id="g3" x2="0" y2="1"><stop stop-color="#ffbf64" stop-opacity=".35"/><stop offset="1" stop-color="#ffbf64" stop-opacity="0"/></linearGradient></defs><path d="M0 14H200M0 34H200M0 54H200" stroke="#273c56" stroke-dasharray="3 4"/><polygon points="0,58 0,39 17,36 29,32 40,12 55,27 70,35 82,38 98,14 117,32 131,37 148,30 161,11 174,23 188,28 200,25 200,58" fill="url(#g3)"/><polyline points="0,39 17,36 29,32 40,12 55,27 70,35 82,38 98,14 117,32 131,37 148,30 161,11 174,23 188,28 200,25" fill="none" stroke="currentColor" stroke-width="2"/></svg></div></div></figure>
 </section>
-<section class="updates"><h2>Histórico de atualizações</h2><p>v1.5 — Primeira versão pública. Download pelo GitHub. Compatibilidade em testes.</p></section>
-</main>
-<footer>DESENVOLVIDO POR MELODIAS<br><br>© 2026 Meliodas Software</footer>
+<section class="section" id="recursos"><h2 class="eyebrow">RECURSOS DA VERSÃO 2.0</h2>
+<div class="features"><article class="feature"><svg aria-hidden="true" class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 13h5l3-9 4 16 3-7h5"/></svg><h3>Sensores</h3><p>Compare as leituras de CPU e GPU nos gráficos dos últimos 60 segundos. Os dados dependem do hardware.</p></article>
+<article class="feature"><svg aria-hidden="true" class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 11-13h-8z"/></svg><h3>Consumo estimado</h3><p>Some os demais componentes e informe a eficiência da fonte para estimar a potência na tomada.</p></article>
+<article class="feature"><svg aria-hidden="true" class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 3v18h18M7 17v-5m5 5V6m5 11V9"/></svg><h3>Histórico e custos</h3><p>Consulte os períodos com leituras válidas, exporte o histórico em CSV e use sua tarifa para estimar o custo.</p></article></div></section>
+<section class="old" id="baixar"><div><div class="eyebrow">VERSÃO DISPONÍVEL</div><h2>Quantum Power 1.5</h2><p>Desligue ou reinicie o PC. Esta versão não inclui o monitoramento da 2.0.</p><p>Windows 10 e 11 · 64 bits · Compatibilidade em testes</p></div>
+<aside><a class="download" id="download" href="https://github.com/fidoraimundo-stark/meliodas-software/releases/download/v1.5/LIGA_DESLIGA4.exe">↓ Baixar versão 1.5 (.exe)</a>
+<a class="release-link" href="https://github.com/fidoraimundo-stark/meliodas-software/releases/tag/v1.5">Ver lançamento no GitHub</a></aside></section>
+<p class="status" id="status" aria-live="polite"></p></main>
+<footer><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/VERSOES.md">Histórico de versões</a> · <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Relatar um problema</a><br>“Não acompanhe o futuro. Construa-o.”<br>© 2026 Meliodas Software · Genesis 2030</footer>
 <script>
 // Áudio original sintetizado: 04 BLACK HOLE, 05 TITAN, 09 INFINITY.
 let ac, enabled=false, active=null;
