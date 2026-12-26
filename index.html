@@ -39,12 +39,17 @@ figcaption{display:flex;justify-content:space-between;gap:10px;color:#a9c8e9}
 footer{line-height:2;color:#acc7e7;letter-spacing:1px}.status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:35px;padding:44px 0}.hero,.section,.features,.old{max-width:610px}.lead{max-width:none}nav{gap:14px}.old aside{width:100%}}
 @media(max-width:550px){header{gap:8px;letter-spacing:2px}nav{width:100%;justify-content:space-between;font-size:14px;gap:6px}.audio{padding:8px}.actions{gap:15px;font-size:14px}figure{padding:12px}.charts>div{padding:8px;font-size:12px}.summary{gap:12px}.ring{width:108px}.ring strong{font-size:23px}.summary p,figcaption{font-size:12px}.summary b{font-size:16px}.version{font-size:11px;letter-spacing:1px}.old{padding:18px}.features{gap:12px}.feature{flex-basis:100%}}
+
+#motion{margin-left:auto;letter-spacing:0}
+@media(max-width:550px){#motion{padding:8px;font-size:12px}.brand{font-size:11px;gap:4px;letter-spacing:1px}}
+@media(max-width:380px){header{gap:5px;padding:10px 4%}.brand{font-size:10px;letter-spacing:.5px;gap:0}.mark{width:40px;height:40px}.atom{scale:.21}nav{font-size:12px;gap:3px}nav .audio,#motion{padding:7px 5px;font-size:11px}}
+html.quiet *,html.quiet *::before{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
 <canvas id="particles" aria-hidden="true"></canvas>
 <header><div class="brand"><div class="mark"><div class="atom" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="orbit"></div><div class="core"></div></div></div><strong>MELODIAS SOFTWARE</strong></div>
-<nav aria-label="Menu"><a href="#recursos">Recursos</a><a href="#baixar">Baixar 1.5</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Suporte</a><button class="audio" id="audio" aria-pressed="false">🔇 Ativar áudio</button></nav></header>
+<button class="audio" id="motion" type="button">Pausar efeitos</button><nav aria-label="Menu"><a href="#recursos">Recursos</a><a href="#baixar">Baixar 1.5</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Suporte</a><button class="audio" id="audio" aria-pressed="false">🔇 Ativar áudio</button></nav></header>
 <main>
 <section class="hero">
 <div><div class="version">RC 3.3 EM TESTES · WINDOWS X64</div>
@@ -150,10 +155,97 @@ audio.addEventListener('click',async()=>{
 });
 let clickLock=0;const download=document.getElementById('download');download.addEventListener('pointerenter',()=>{if(Date.now()>clickLock)play(4);});download.addEventListener('click',()=>{clickLock=Date.now()+1800;play(9);status.textContent='Download solicitado ao GitHub.';});
 document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointerenter',()=>{if(Date.now()>clickLock)play(5);});el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px');});});
-// Partículas interativas.
-const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');let w,h,dots=[],mouse={x:-9999,y:-9999};const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;dots=Array.from({length:100},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2}));if(reduced)draw();}window.addEventListener('resize',resize);window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});document.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-9999;});
-function draw(){ctx.clearRect(0,0,w,h);for(const p of dots){if(!reduced){p.x=(p.x+p.vx+w)%w;p.y=(p.y+p.vy+h)%h;}ctx.fillStyle='#459dff88';ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);ctx.fill();const dist=Math.hypot(p.x-mouse.x,p.y-mouse.y);if(dist<160&&!reduced){ctx.strokeStyle=`rgba(65,160,255,${(1-dist/160)*.45})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();}}if(!reduced)requestAnimationFrame(draw);}resize();if(!reduced)draw();
+// Fundo de partículas e explosões de luz.
+(()=>{
+  const canvas=document.getElementById('particles'), ctx=canvas.getContext('2d');
+  const motion=document.getElementById('motion'), preference=matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=preference.matches, w,h,dots=[], bursts=[], frame=0, last=0, next=0, side=0;
+  const mouse={x:-9999,y:-9999};
+  const random=(a,b)=>a+Math.random()*(b-a);
+  function resize(){
+    w=innerWidth; h=innerHeight;
+    const scale=Math.min(devicePixelRatio||1,1.5);
+    canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+    canvas.style.width=w+'px';canvas.style.height=h+'px';
+    ctx.setTransform(scale,0,0,scale,0,0);
+    dots=Array.from({length:w<600?45:100},()=>({
+      x:Math.random()*w,y:Math.random()*h,vx:random(-25,25),vy:random(-25,25)
+    }));
+    bursts=[]; next=performance.now()+550;
+    paint(0,0);
+  }
+  function burst(now){
+    const cyan=side%2===0;
+    const x=w*(cyan?random(.02,.075):random(.925,.98));
+    const y=h*random(.23,.81);
+    const radius=Math.min(330,w*.43,h*.38);
+    const sparks=Array.from({length:w<600?40:82},(_,i)=>{
+      const angle=random(0,2*Math.PI), speed=random(.37,1.15);
+      return {x:Math.cos(angle)*speed,y:Math.sin(angle)*speed,
+        width:random(.6,2), life:random(.62,1),color:i%4===0?'#b2faff':cyan?'#22dafa':'#599aff'};
+    });
+    bursts.push({x,y,radius,sparks,start:now,tint:cyan?'0,192,255':'51,108,255'});
+    side++;next=now+random(3700,5300);
+  }
+  function explode(b,age){
+    const p=age/3200,fade=Math.min(1,p*12)*(1-p)**2;
+    const r=b.radius*(1-(1-p)**3);
+    ctx.save();ctx.translate(b.x,b.y);ctx.globalCompositeOperation='lighter';
+    const halo=ctx.createRadialGradient(0,0,0,0,0,b.radius*(.32+p));
+    halo.addColorStop(0,'rgba('+b.tint+',.52)');
+    halo.addColorStop(.38,'rgba('+b.tint+',.19)');
+    halo.addColorStop(1,'rgba('+b.tint+',0)');
+    ctx.globalAlpha=fade*.76;ctx.fillStyle=halo;
+    ctx.fillRect(-b.radius*1.4,-b.radius*1.4,b.radius*2.8,b.radius*2.8);
+    ctx.strokeStyle='rgba('+b.tint+',.5)';ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.arc(0,0,r*.8,0,Math.PI*2);ctx.stroke();
+    for(const s of b.sparks){
+      if(p>=s.life)continue;
+      const x=s.x*r,y=s.y*r+34*p*p;
+      const tail=.3*(1-p)**4;
+      ctx.globalAlpha=fade*(1-p/s.life);
+      ctx.lineWidth=s.width;ctx.strokeStyle=s.color;
+      ctx.beginPath();ctx.moveTo(x*(1-tail),y*(1-tail));ctx.lineTo(x,y);ctx.stroke();ctx.lineWidth=s.width*4;ctx.globalAlpha*=.15;ctx.stroke();ctx.globalAlpha*=6;
+      ctx.fillStyle='#b5faff';ctx.beginPath();ctx.arc(x,y,s.width,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+  }
+  function paint(now,dt){
+    ctx.clearRect(0,0,w,h);
+    for(const p of dots){
+      p.x=(p.x+p.vx*dt+w)%w;p.y=(p.y+p.vy*dt+h)%h;
+      ctx.fillStyle='#459dff88';ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);ctx.fill();
+      const dist=Math.hypot(p.x-mouse.x,p.y-mouse.y);
+      if(dist<160&&!paused){
+        ctx.strokeStyle='rgba(65,160,255,'+((1-dist/160)*.45)+')';
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();
+      }
+    }
+    if(paused)return;
+    if(now>=next)burst(now);
+    bursts=bursts.filter(b=>now-b.start<3200);
+    for(const b of bursts)explode(b,now-b.start);
+  }
+  function draw(now){
+    if(now-last>=32){paint(now,Math.min(.06,(now-last)/1000));last=now;}
+    frame=requestAnimationFrame(draw);
+  }
+  function sync(){
+    cancelAnimationFrame(frame);
+    motion.textContent=paused?'Ativar efeitos':'Pausar efeitos';
+    document.documentElement.classList.toggle('quiet',paused);
+    bursts=[];last=performance.now();next=last+450;
+    if(paused)paint(0,0);
+    else if(!document.hidden)frame=requestAnimationFrame(draw);
+  }
+  motion.addEventListener('click',()=>{paused=!paused;sync();});
+  preference.addEventListener('change',()=>{paused=preference.matches;sync();});
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('resize',resize);
+  window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+  document.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-9999;});
+  resize();sync();
+})();
 </script>
 </body>
 </html>
