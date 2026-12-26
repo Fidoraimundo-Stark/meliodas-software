@@ -69,13 +69,85 @@ footer{line-height:2;color:#acc7e7;letter-spacing:1px}.status{position:absolute;
 <p class="status" id="status" aria-live="polite"></p></main>
 <footer><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/VERSOES.md">Histórico de versões</a> · <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Relatar um problema</a><br>“Não acompanhe o futuro. Construa-o.”<br>© 2026 Meliodas Software · Genesis 2030</footer>
 <script>
-// Áudio original sintetizado: 04 BLACK HOLE, 05 TITAN, 09 INFINITY.
-let ac, enabled=false, active=null;
+// Brisa suave • ruído estéreo filtrado, sem osciladores tonais.
+let ac, windBuffer, active=null, enabled=false, lastWind=-Infinity;
 const audio=document.getElementById('audio'),status=document.getElementById('status');
-const presets={4:[1.1,100,38,.08,300,[1,1.5,2]],5:[.65,210,55,.012,850,[1,2.7,4.2]],9:[1.7,55,73,.22,450,[1,1.5,2,3]]};
-function stopSound(){if(active&&ac){const t=ac.currentTime;active.gain.cancelScheduledValues(t);active.gain.setTargetAtTime(.0001,t,.015);active=null;}}
-function play(n){if(!enabled||!ac||ac.state!=='running')return;stopSound();const t=ac.currentTime;const [d,f1,f2,attack,cut,ratios]=presets[n];const master=ac.createGain();active=master;master.connect(ac.destination);master.gain.setValueAtTime(.0001,t);master.gain.exponentialRampToValueAtTime(.18,t+attack);master.gain.exponentialRampToValueAtTime(.0001,t+d);ratios.forEach((ratio,i)=>{const o=ac.createOscillator(),g=ac.createGain(),filter=ac.createBiquadFilter();o.type=i===0?'sine':i%2?'triangle':'sine';o.frequency.setValueAtTime(f1*ratio,t);o.frequency.exponentialRampToValueAtTime(f2*ratio,t+d*.8);filter.type='lowpass';filter.frequency.setValueAtTime(cut,t);filter.frequency.exponentialRampToValueAtTime(Math.max(120,cut*.45),t+d);g.gain.value=i===0?.65:.25/(i+1);o.connect(filter);filter.connect(g);g.connect(master);o.start(t);o.stop(t+d+.03);});if(n===5){const buf=ac.createBuffer(1,Math.floor(ac.sampleRate*.2),ac.sampleRate),data=buf.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/data.length*7);const noise=ac.createBufferSource(),lp=ac.createBiquadFilter(),g=ac.createGain();noise.buffer=buf;lp.type='lowpass';lp.frequency.value=550;g.gain.value=.12;noise.connect(lp);lp.connect(g);g.connect(master);noise.start(t);}setTimeout(()=>{master.disconnect();if(active===master)active=null;},(d+.15)*1000);}
-audio.addEventListener('click',async()=>{try{if(!enabled){ac=ac||new(window.AudioContext||window.webkitAudioContext)();await ac.resume();enabled=true;}else{enabled=false;stopSound();}audio.textContent=enabled?'🔊 Desativar áudio':'🔇 Ativar áudio';audio.setAttribute('aria-pressed',String(enabled));status.textContent=enabled?'Áudio ativado.':'Áudio desativado.';}catch(e){status.textContent='Áudio indisponível neste navegador.';}});
+const breezes={
+  4:[1.65,.49,410,.19], // botão
+  5:[1.32,.42,350,.14], // cartões
+  9:[2.35,.66,300,.24]  // download
+};
+function stopSound(){
+  if(!active)return;
+  const {fade,source}=active, t=ac.currentTime;
+  fade.gain.setTargetAtTime(0,t,.055);
+  source.stop(t+.32);
+  active=null;
+}
+function play(n){
+  if(!enabled||!ac||ac.state!=='running')return;
+  const t=ac.currentTime;
+  if(n!==9 && t-lastWind<.55)return;
+  lastWind=t;
+  stopSound();
+  if(!windBuffer){
+    windBuffer=ac.createBuffer(2,Math.ceil(ac.sampleRate*3.5),ac.sampleRate);
+    for(let c=0;c<2;c++){
+      const samples=windBuffer.getChannelData(c);
+      for(let i=0;i<samples.length;i++) samples[i]=Math.random()*2-1;
+    }
+  }
+  const [duration,rise,cutoff,volume]=breezes[n];
+  const source=ac.createBufferSource(), bass=ac.createBiquadFilter();
+  source.buffer=windBuffer;
+  bass.type='highpass';
+  bass.frequency.value=70;
+  bass.Q.value=-4;
+  const low=ac.createBiquadFilter(), soft=ac.createBiquadFilter();
+  low.type=soft.type='lowpass';
+  low.Q.value=soft.Q.value=-4;
+  soft.frequency.value=560;
+  low.frequency.setValueAtTime(cutoff*.62,t);
+  low.frequency.linearRampToValueAtTime(cutoff,t+rise);
+  low.frequency.linearRampToValueAtTime(cutoff*.52,t+duration);
+  const level=ac.createGain(), fade=ac.createGain();
+  const curve=new Float32Array(128);
+  for(let i=0;i<curve.length;i++){
+    const x=duration*i/(curve.length-1);
+    const phase=x<rise?x/rise:(duration-x)/(duration-rise);
+    curve[i]=volume*(1-Math.cos(Math.PI*phase))*.5;
+  }
+  level.gain.setValueCurveAtTime(curve,t,duration);
+  const voice={source,fade};
+  active=voice;
+  source.connect(bass).connect(low).connect(soft).connect(level).connect(fade).connect(ac.destination);
+  source.onended=()=>{
+    for(const node of [source,bass,low,soft,level,fade])node.disconnect();
+    if(active===voice)active=null;
+  };
+  source.start(t,Math.random()*.9,duration);
+}
+audio.addEventListener('click',async()=>{
+  audio.disabled=true;
+  try{
+    if(!enabled){
+      ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+      await ac.resume();
+      enabled=true;
+      lastWind=-Infinity;
+      play(4);
+    }else{
+      enabled=false;
+      stopSound();
+    }
+    audio.textContent=enabled?'🔊 Desativar áudio':'🔇 Ativar áudio';
+    audio.setAttribute('aria-pressed',String(enabled));
+    status.textContent=enabled?'Brisa suave ativada.':'Áudio desativado.';
+  }catch(e){
+    enabled=false;
+    status.textContent='Áudio indisponível neste navegador.';
+  }finally{audio.disabled=false;}
+});
 let clickLock=0;const download=document.getElementById('download');download.addEventListener('pointerenter',()=>{if(Date.now()>clickLock)play(4);});download.addEventListener('click',()=>{clickLock=Date.now()+1800;play(9);status.textContent='Download solicitado ao GitHub.';});
 document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointerenter',()=>{if(Date.now()>clickLock)play(5);});el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px');});});
 // Partículas interativas.
