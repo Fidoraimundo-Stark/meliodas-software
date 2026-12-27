@@ -83,12 +83,17 @@ figcaption span::before{content:"";display:inline-block;width:7px;height:7px;bor
 .charts svg{overflow:visible}
 @media(max-width:380px){figcaption{font-size:11px}.charts{gap:6px}.charts>div{padding:6px}.charts strong{font-size:11px}}
 .hero>div:first-child,.section>h2,.section>p,.settings{text-shadow:0 1px 4px #050711,0 0 10px #050711,0 0 18px #050711}
+
+/* Moldura preta com cantos internos arredondados. */
+html{--rim:clamp(5px,.75vw,12px);scroll-padding-block:calc(var(--rim) + 10px)}
+body::after{content:"";position:fixed;pointer-events:none;z-index:100;inset:var(--rim);border-radius:clamp(13px,1.6vw,26px);box-shadow:0 0 0 36px #000,inset 0 0 0 1px #4073a966,inset 0 0 16px 3px #000a}
+figure,.feature,.old,.bill{outline:2px solid #010309;outline-offset:0}
 </style>
 </head>
 <body>
 <canvas id="particles" aria-hidden="true"></canvas>
 <header><div class="brand"><div class="mark"><div class="atom" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="orbit"></div><div class="core"></div></div></div><strong>MELODIAS SOFTWARE</strong></div>
-<button class="audio" id="motion" type="button">Pausar efeitos</button><nav aria-label="Menu"><a href="versoes.html" target="_blank" rel="noopener" aria-label="Versões (abre em nova aba)">Versões ↗</a><a href="#baixar">Baixar 1.5</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Suporte</a><button class="audio" id="audio" aria-pressed="false">🔇 Ativar áudio</button></nav></header>
+<button class="audio" id="motion" type="button">Pausar efeitos</button><nav aria-label="Menu"><a href="versoes.html" target="_blank" rel="noopener" aria-label="Versões (abre em nova aba)">Versões ↗</a><a href="#baixar">Baixar 1.5</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Suporte</a><button class="audio" id="audio" title="Brisa e piano suave" aria-pressed="false">🔇 Ativar áudio</button></nav></header>
 <main>
 <section class="hero">
 <div><div class="version">RC 3.3 EM TESTES · WINDOWS X64</div>
@@ -172,13 +177,30 @@ figcaption span::before{content:"";display:inline-block;width:7px;height:7px;bor
   calculate();
 })();
 
-// Brisa suave • ruído estéreo filtrado, sem osciladores tonais.
+// Brisa estéreo e toque de piano abafado, sintetizados localmente.
+function pianoTouch(bus,when,duration,kind){
+  const pitch=kind===9?130.813:kind===4?164.814:195.998;
+  const peak=kind===9?0.033:kind===4?0.027:0.019;
+  // Cordas levemente desafinadas e harmônicos com decaimentos independentes.
+  for(const [ratio,weight,decay] of [[1,.62,.92],[1.003,.38,.96],[2.001,.31,.65],[3.005,.13,.44],[4.012,.045,.29]]){
+    const osc=ac.createOscillator(),env=ac.createGain();
+    const start=when+.072, end=start+duration*decay;
+    osc.frequency.value=pitch*ratio;
+    env.gain.setValueAtTime(0,start);
+    env.gain.linearRampToValueAtTime(peak*weight,start+.032);
+    env.gain.exponentialRampToValueAtTime(peak*weight*.38,start+.25);
+    env.gain.exponentialRampToValueAtTime(.00001,end);
+    osc.connect(env).connect(bus);
+    osc.onended=()=>{osc.disconnect();env.disconnect();};
+    osc.start(start);osc.stop(end+.01);
+  }
+}
 let ac, windBuffer, active=null, enabled=false, lastWind=-Infinity;
 const audio=document.getElementById('audio'),status=document.getElementById('status');
 const breezes={
-  4:[1.65,.49,410,.19], // botão
-  5:[1.32,.42,350,.14], // cartões
-  9:[2.35,.66,300,.24]  // download
+  4:[2.35,.62,390,.17], // botão
+  5:[1.95,.53,335,.14], // cartões
+  9:[2.9,.74,320,.20]  // download
 };
 function stopSound(){
   if(!active)return;
@@ -190,7 +212,7 @@ function stopSound(){
 function play(n){
   if(!enabled||!ac||ac.state!=='running')return;
   const t=ac.currentTime;
-  if(n!==9 && t-lastWind<.55)return;
+  if(n!==9 && t-lastWind<.85)return;
   lastWind=t;
   stopSound();
   if(!windBuffer){
@@ -228,7 +250,8 @@ function play(n){
     for(const node of [source,bass,low,soft,level,fade])node.disconnect();
     if(active===voice)active=null;
   };
-  source.start(t,Math.random()*.9,duration);
+  pianoTouch(fade,t,duration-.14,n);
+  source.start(t,Math.random()*.5,duration);
 }
 audio.addEventListener('click',async()=>{
   audio.disabled=true;
@@ -245,14 +268,15 @@ audio.addEventListener('click',async()=>{
     }
     audio.textContent=enabled?'🔊 Desativar áudio':'🔇 Ativar áudio';
     audio.setAttribute('aria-pressed',String(enabled));
-    status.textContent=enabled?'Brisa suave ativada.':'Áudio desativado.';
+    status.textContent=enabled?'Brisa com piano ativada.':'Áudio desativado.';
   }catch(e){
     enabled=false;
     status.textContent='Áudio indisponível neste navegador.';
   }finally{audio.disabled=false;}
 });
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSound();});
 let clickLock=0;const download=document.getElementById('download');download.addEventListener('pointerenter',()=>{if(Date.now()>clickLock)play(4);});download.addEventListener('click',()=>{clickLock=Date.now()+1800;play(9);status.textContent='Download solicitado ao GitHub.';});
-document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointerenter',()=>{if(Date.now()>clickLock)play(5);});el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px');});});
+document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointerenter',()=>{if(Date.now()>clickLock)play(5);});el.addEventListener('click',()=>play(5));el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px');});});
 // Prévia ilustrativa. Não acessa sensores nem altera a calculadora.
 (()=>{
   const panel=document.querySelector('figure'), ring=panel.querySelector('.ring');
