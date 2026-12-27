@@ -9,6 +9,10 @@ article{--c:#53ebc6;display:grid;grid-template-columns:160px 1fr;gap:12px;positi
 article[data-phase=Beta]{--c:#b19aff}article[data-phase=Alpha]{--c:#63baff}article[data-phase=Origens]{--c:#ffc46f}article:before{content:"";position:absolute;left:-5px;top:12px;width:9px;height:9px;background:var(--c);box-shadow:0 0 14px var(--c);border-radius:50%}
 article[hidden]{display:none}article div{color:var(--c);font-weight:700;padding-top:4px}section{background:linear-gradient(120deg,#101f37,#0b1425);border:1px solid #243b59;border-radius:18px;padding:18px 22px}h2{font-size:20px;line-height:1.25;margin:0 0 8px}
 footer{padding-bottom:50px} @media(max-width:680px){article{grid-template-columns:1fr;padding-left:17px}section{padding:15px}button{font-size:14px;padding:8px 11px}}
+
+/* Moldura preta com cantos internos arredondados. */
+html{--rim:clamp(5px,.75vw,12px);scroll-padding-block:calc(var(--rim) + 10px)}
+body::after{content:"";position:fixed;pointer-events:none;z-index:100;inset:var(--rim);border-radius:clamp(13px,1.6vw,26px);box-shadow:0 0 0 36px #000,inset 0 0 0 1px #4073a966,inset 0 0 16px 3px #000a}
 </style>
 <header><small>⚛ MELODIAS SOFTWARE</small><a href="./">← Voltar ao site</a></header>
 <main><small>QUANTUM POWER · GENESIS 2030</small>
