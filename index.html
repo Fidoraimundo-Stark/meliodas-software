@@ -116,12 +116,66 @@ figcaption b{font-size:16px;color:#fff}
 summary::-webkit-details-marker{display:none}summary:after{content:"+";float:right;color:#65d5ff}details[open] summary:after{content:"−"}details p{max-width:780px;margin:0 24px 18px 2px}summary:focus-visible{outline:2px solid #7ff}
 @media(max-width:900px){.hero{padding:34px 0;gap:25px}.hero h1{font-size:clamp(47px,11vw,67px);margin:15px 0}.hero h1 br{display:none}.hero h1 br+span{white-space:nowrap}.orbit-art{width:158%;top:65%;right:-26%}.hero .lead{max-width:100%}.actions{margin-top:16px}.caption{margin-top:10px}.hero .version{font-size:11px}}
 @media(max-width:550px){.hero h1{font-size:clamp(35px,9.2vw,50px)}.hero .lead{font-size:16px}.hero .actions{gap:13px}.actions .primary{padding:13px}.caption{font-size:13px}.modes button,#simulate-cost{font-size:13px}figcaption b{font-size:14px}.modes{margin-top:12px}.hero .version{letter-spacing:1px}.summary .ring strong{font-size:21px}#sim-hint{font-size:12px}.hero{padding-top:24px}}
+:root{--aqua:#6bf3dc;--edge:#2a496b;--glass:linear-gradient(128deg,#102645e8,#081425f7)}
+#particles{position:fixed;inset:0}#clicks{position:fixed;inset:0;pointer-events:none;z-index:9}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.hero>*,.modes>*{min-width:0}
+.hero .lead{max-width:465px}
+.hero{padding-block:clamp(32px,4vw,62px)}
+#simulador,.tour,.compare,.premiere{border:1px solid var(--edge);border-radius:24px;background:var(--glass);box-shadow:0 18px 60px #006bff12,inset 0 1px #bcedff0d}
+#simulador{border-color:#37628d;box-shadow:0 0 76px #007aff30,inset 0 1px #8ef7ff22}
+.modes button{min-height:40px;padding:6px 0;transition:background .2s,color .2s}
+.modes button[aria-pressed=true]{box-shadow:inset 0 0 14px #25baff20,0 0 10px #55cdff18}
+#mode-note{font-size:13px;color:#bfd6ef;line-height:1.4;margin:10px 2px 0}
+#custom-fields{margin-top:12px;gap:12px;font-size:13px;color:#b7d6ff}
+#custom-fields:not([hidden]){display:flex}
+#custom-fields label{width:50%}#custom-fields input{width:100%;accent-color:var(--aqua)}
+#simulador .summary{padding-block:14px}
+#simulador .ring strong{font-variant-numeric:tabular-nums}
+#bubble{position:fixed;z-index:120;max-width:min(275px,90vw);padding:12px 16px;font:14px/1.5 "Segoe UI",sans-serif;text-align:left;color:#e4f3ff;border-radius:14px;border:1px solid #3779a9;background:#091b32;box-shadow:0 14px 32px #0008;pointer-events:none}
+.tour,.compare,.premiere{margin-top:24px;padding:clamp(16px,3vw,36px)}
+.tour{display:grid;grid-template-columns:.86fr 1.2fr;align-items:center;gap:5%}
+.tour h2,.premiere h2,#faq h2,.compare h3{font-size:clamp(25px,3vw,37px);letter-spacing:-.04em;line-height:1.15;margin:10px 0 16px}
+.tour p,.compare p,.premiere p,#faq p{line-height:1.6}
+.tour-control{display:flex;align-items:center;gap:12px;margin-top:20px}
+.tour-control button,.period button{font-weight:600;font-family:inherit;font-size:15px;min-height:42px;min-width:44px;border-radius:12px;border:1px solid #34608b;background:#09182b;color:#c7e6ff;cursor:pointer}
+.tour-control button:hover,.period button[aria-pressed=true]{background:#14457c;color:white;border-color:#53bbff}
+#page-no{font-variant-numeric:tabular-nums;color:#9adaff}
+.screen{min-width:0;background:linear-gradient(150deg,#061326,#040c19);border:1px solid #254365;border-radius:17px;padding:clamp(12px,2vw,24px)}
+.screen-top,.mock-row,.meter-title,.period,.pair{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.screen-top{font-size:12px;color:#a3c1df;border-bottom:1px solid #244465;padding-bottom:14px;margin-bottom:16px}
+.screen-top b{color:var(--aqua);letter-spacing:1px}
+.mock-row{background:#0f213a;border:1px solid #233c5a;border-radius:11px;margin-top:9px;font-size:15px;padding:13px}
+.mock-row b{color:#73d9ff;text-align:right}
+.screen svg{display:block;width:100%;height:auto}
+.compare{background:linear-gradient(135deg,#0c1e37ed,#071224ed)}
+.compare h3{font-size:24px;margin:0}
+.period{gap:5px}.period button{padding:6px 15px}
+.meter-title{font-size:15px;margin-top:20px;flex-wrap:wrap}
+.meter-title span{color:#c1d7ed}
+.meter{margin-top:8px;background:#142e4a;height:7px;border-radius:8px}
+.meter i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#347df6,#61d4ff);transition:width .35s}
+#comparison .meter:last-of-type i{background:linear-gradient(90deg,#0caeaa,#7fffe2)}
+.premiere{background:radial-gradient(ellipse at right,#13529466,transparent 70%),var(--glass);margin:48px auto 32px;max-width:1140px;text-align:left}
+.premiere .primary{display:inline-block;margin-top:10px;text-decoration:none}
+#faq a{color:#8bdfff}#faq summary{line-height:1.45}
+#faq details{background:transparent}
+#faq{margin-bottom:24px}
+@media(max-width:900px){.premiere{max-width:610px}.tour{grid-template-columns:1fr;gap:22px}.pair{flex-wrap:wrap}}
+@media(max-width:550px){.modes{gap:3px}.modes button{font-size:clamp(10px,3.05vw,14px)}.screen-top,.mock-row{font-size:12px}.meter-title{font-size:13px}.period{width:100%}.period button{flex:1;padding-inline:6px}.hero .actions{gap:10px}.hero .actions a{font-size:13px}#simulador .ring strong{font-size:21px}.summary p{margin:0}.hero h1{line-height:1.06}#simulador{padding:12px}.brand{letter-spacing:1px}}
+@media(max-width:370px){.modes{grid-template-columns:repeat(2,1fr)}.modes button{font-size:12px}.hero .actions{flex-wrap:wrap}.summary p{max-width:124px}.summary b{font-size:14px}.ring{width:92px}.charts>div{padding:6px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.mark{display:grid;place-items:center}.mark svg{width:95%;filter:drop-shadow(0 0 5px #39afff66)}#recursos{padding-bottom:38px}.modes button{min-height:43px}#faq summary{display:flex;justify-content:space-between;gap:16px}
+@media(min-width:901px) and (max-width:1050px){.hero{gap:3%;grid-template-columns:.9fr 1.1fr}.modes button{font-size:13px}.summary{gap:4%}}
 </style>
 </head>
 <body>
-<canvas id="particles" aria-hidden="true"></canvas>
-<header><div class="brand"><div class="mark"><div class="atom" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="orbit"></div><div class="core"></div></div></div><strong>MELODIAS SOFTWARE</strong></div>
-<button class="audio" id="motion" type="button">Pausar efeitos</button><nav aria-label="Menu"><a href="versoes.html" target="_blank" rel="noopener" aria-label="Versões (abre em nova aba)">Versões ↗</a><a href="#baixar">Baixar 1.5</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Suporte</a><button class="audio" id="audio" title="Brisa e piano suave" aria-pressed="false">🔇 Ativar áudio</button></nav></header>
+<canvas id="clicks" aria-hidden="true"></canvas><canvas id="particles" aria-hidden="true"></canvas>
+<header><div class="brand"><div class="mark"><svg viewBox="0 0 200 200" aria-hidden="true" stroke="#55baff" stroke-width="3.5" fill="none">
+<circle cx="100" cy="100" r="91" stroke-dasharray="2 6" opacity=".48"/>
+<ellipse cx="100" cy="100" rx="86" ry="31"/><ellipse cx="100" cy="100" rx="86" ry="31" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="86" ry="31" transform="rotate(-60 100 100)"/>
+<circle cx="100" cy="100" r="12" fill="#60f3db"/><circle cx="186" cy="100" r="4" fill="#fff"/></svg></div><strong>MELODIAS SOFTWARE</strong></div>
+<button class="audio" id="motion" type="button">Pausar efeitos</button><nav aria-label="Menu"><a href="versoes.html" target="_blank" rel="noopener" aria-label="Versões (abre em nova aba)">Versões</a><a href="#baixar">Baixar 1.5</a><a href="#faq">Suporte</a><button class="audio" id="audio" title="Brisa e piano suave" aria-pressed="false">🔇 Ativar áudio</button></nav></header>
 <main>
 <section class="hero">
 <svg class="orbit-art" viewBox="0 0 900 620" aria-hidden="true" fill="none">
@@ -129,13 +183,14 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";float:rig
 <g stroke="url(#trail)" transform="rotate(-25 450 310)">
 <ellipse cx="450" cy="310" rx="457" ry="240"/><ellipse cx="450" cy="310" rx="473" ry="260" stroke-dasharray="3 8"/><ellipse cx="450" cy="310" rx="440" ry="225" opacity=".42"/>
 <circle cx="308" cy="82" r="4" fill="#6eeeff"/><circle cx="580" cy="540" r="3" fill="#8bbfff"/></g></svg>
-<div><div class="version">RC 3.3 EM TESTES · WINDOWS X64</div>
+<div><div class="version">RC 3.5 EM TESTES · WINDOWS X64</div>
 <h1>Quantum <br>Power <span>2.0</span></h1>
-<p class="lead">Quanto o seu PC consome enquanto você joga? Troque o perfil no painel e veja como a potência muda o custo na conta de luz.</p>
-<div class="actions"><a class="primary" href="#simulador">Testar o painel ↓</a><a href="#calculadora">Calculadora</a><a href="#recursos">Recursos</a></div>
-<p class="caption">A versão 2.0 está em testes. <a href="#baixar">Baixar a versão 1.5</a></p></div>
+<p class="lead">Quanto custa uma partida no seu PC? Explore seis perfis de uso e descubra como o tempo de jogo muda a conta de luz.</p>
+<div class="actions"><a class="primary" href="#simulador">Testar o painel ↓</a><a href="#calculadora">Calculadora</a><a href="#recursos">Galeria</a></div>
+<p class="caption"><a href="lancamento.html">Conheça a RC 3.5</a> · <a href="#baixar">Baixar a versão 1.5</a></p></div>
 <figure id="simulador"><figcaption><b>Simulador de uso</b><span>Dados simulados</span></figcaption>
-<div class="modes" role="group" aria-label="Perfil de uso simulado"><button aria-pressed="true">Uso leve</button><button aria-pressed="false">Jogos</button><button aria-pressed="false">Renderização</button></div>
+<div class="modes" role="group" aria-label="Perfil de uso simulado"><button aria-pressed="true">Uso leve</button><button aria-pressed="false">Jogos</button><button aria-pressed="false">Renderização</button><button aria-pressed="false">Mineração</button><button aria-pressed="false">Personalizado</button><button aria-pressed="false">Automático</button></div>
+<p id="mode-note"></p><div id="custom-fields" hidden><label>CPU <input type="range" min="0" max="250" value="65"><output></output></label><label>GPU <input type="range" min="0" max="450" value="180"><output></output></label></div>
 <div class="summary"><div class="ring"><strong>76 W</strong><small>Sistema estimado</small></div><p>Carga estimada da fonte<b>8,9% de 850 W</b><span id="demo-temp">CPU 35 °C · GPU 39 °C</span></p></div>
 <div class="charts"><div style="color:#51ceff"><b>CPU</b><strong>22 W</strong><svg viewBox="0 0 200 58" aria-hidden="true"><defs><linearGradient id="g0" x2="0" y2="1"><stop stop-color="#51ceff" stop-opacity=".35"/><stop offset="1" stop-color="#51ceff" stop-opacity="0"/></linearGradient></defs><path d="M0 14H200M0 34H200M0 54H200" stroke="#273c56" stroke-dasharray="3 4"/><polygon points="0,58 0,46 17,39 27,43 40,14 51,33 64,29 78,42 95,20 110,38 130,41 145,34 161,9 174,28 188,31 200,25 200,58" fill="url(#g0)"/><polyline points="0,46 17,39 27,43 40,14 51,33 64,29 78,42 95,20 110,38 130,41 145,34 161,9 174,28 188,31 200,25" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
 <div style="color:#a496ff"><b>GPU</b><strong>14 W</strong><svg viewBox="0 0 200 58" aria-hidden="true"><defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#a496ff" stop-opacity=".35"/><stop offset="1" stop-color="#a496ff" stop-opacity="0"/></linearGradient></defs><path d="M0 14H200M0 34H200M0 54H200" stroke="#273c56" stroke-dasharray="3 4"/><polygon points="0,58 0,38 19,37 31,23 46,32 59,29 72,33 84,31 99,18 115,31 133,36 147,28 161,31 178,20 191,30 200,31 200,58" fill="url(#g1)"/><polyline points="0,38 19,37 31,23 46,32 59,29 72,33 84,31 99,18 115,31 133,36 147,28 161,31 178,20 191,30 200,31" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
@@ -143,10 +198,13 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";float:rig
 <div style="color:#ffbf64"><b>Tomada</b><strong>87,4 W</strong><svg viewBox="0 0 200 58" aria-hidden="true"><defs><linearGradient id="g3" x2="0" y2="1"><stop stop-color="#ffbf64" stop-opacity=".35"/><stop offset="1" stop-color="#ffbf64" stop-opacity="0"/></linearGradient></defs><path d="M0 14H200M0 34H200M0 54H200" stroke="#273c56" stroke-dasharray="3 4"/><polygon points="0,58 0,39 17,36 29,32 40,12 55,27 70,35 82,38 98,14 117,32 131,37 148,30 161,11 174,23 188,28 200,25 200,58" fill="url(#g3)"/><polyline points="0,39 17,36 29,32 40,12 55,27 70,35 82,38 98,14 117,32 131,37 148,30 161,11 174,23 188,28 200,25" fill="none" stroke="currentColor" stroke-width="2"/></svg></div></div><a id="simulate-cost" href="#calculadora">Calcular custo deste perfil <span aria-hidden="true">↓</span></a>
 <p id="sim-hint">Exemplo com 40 W em outras peças e eficiência de 87%.</p></figure>
 </section>
-<section class="section" id="recursos"><h2 class="eyebrow">RECURSOS DA VERSÃO 2.0</h2>
-<div class="features"><article class="feature"><svg aria-hidden="true" class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 13h5l3-9 4 16 3-7h5"/></svg><h3>Sensores</h3><p>Compare as leituras de CPU e GPU nos gráficos dos últimos 60 segundos. Os dados dependem do hardware.</p></article>
-<article class="feature"><svg aria-hidden="true" class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 11-13h-8z"/></svg><h3>Consumo estimado</h3><p>Some os demais componentes e informe a eficiência da fonte para estimar a potência na tomada.</p></article>
-<article class="feature"><svg aria-hidden="true" class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 3v18h18M7 17v-5m5 5V6m5 11V9"/></svg><h3>Histórico e custos</h3><p>Consulte os períodos com leituras válidas, exporte o histórico em CSV e use sua tarifa para estimar o custo.</p></article></div></section>
+<section class="section" id="recursos">
+<div class="eyebrow">POR DENTRO DO QUANTUM POWER 2.0</div>
+<div class="tour" id="galeria" role="region" aria-label="Galeria interativa do aplicativo">
+<div><div aria-live="polite"><h2 id="tour-title">Sensores em ação</h2><p id="tour-desc">Compare a potência e a temperatura da CPU e da GPU nos últimos 60 segundos. As leituras disponíveis dependem do hardware.</p></div>
+<div class="tour-control"><button id="prev" aria-label="Tela anterior">←</button><span id="page-no">01 / 04</span><button id="next" aria-label="Próxima tela">→</button></div></div>
+<div class="screen"><div class="screen-top"><b>QUANTUM POWER</b><span>Prévia ilustrativa</span></div><div id="screen-content"></div></div>
+</div></section>
 <section class="section" id="calculadora" aria-labelledby="calc-heading">
 <div class="eyebrow">CALCULADORA DE ENERGIA</div>
 <h2 id="calc-heading">Quanto custa manter seu PC ligado?</h2>
@@ -170,20 +228,35 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";float:rig
 <div class="bill-row"><div>Por ano · 365 dias<small id="energy365">—</small></div><strong id="money365">—</strong></div>
 <p id="calc-note">A estimativa considera o mesmo uso e a mesma tarifa todos os dias. Não inclui cobranças fixas.</p>
 </div></div>
+<div class="compare"><div class="pair"><h3>Compare duas rotinas</h3>
+<div class="period" role="group" aria-label="Período de comparação"><button data-days="1" aria-pressed="false">Dia</button><button data-days="30" aria-pressed="true">30 dias</button><button data-days="365" aria-pressed="false">Ano</button></div></div>
+<p>Use a mesma potência e tarifa para comparar dois tempos de uso.</p>
+<label for="alternative">Segunda rotina · <output id="alt-label">6 h/dia</output></label>
+<input id="alternative" type="range" min="0" max="24" step="0.5" value="6" style="display:block;width:100%;margin:14px 0;accent-color:#65e6d2">
+<div id="comparison" aria-live="polite">
+<div class="meter-title"><strong id="a-hours"></strong><span id="a-total"></span></div><div class="meter"><i></i></div>
+<div class="meter-title"><strong id="b-hours"></strong><span id="b-total"></span></div><div class="meter"><i></i></div>
+<p id="saved" style="color:var(--aqua);font-weight:bold;margin:20px 0 0"></p></div></div>
 <noscript>Ative o JavaScript para usar a calculadora.</noscript>
 </section>
+<section class="premiere" id="lancamento"><div class="eyebrow">PRÓXIMO LANÇAMENTO · WINDOWS X64</div>
+<h2>Quantum Power 2.0</h2><p>A RC 3.5 está em testes. Conheça os perfis de atividade e veja o que ainda falta antes do lançamento público.</p>
+<a class="primary" href="lancamento.html">Acompanhar a versão 2.0 →</a></section>
 <section class="old" id="baixar"><div><div class="eyebrow">VERSÃO DISPONÍVEL</div><h2>Quantum Power 1.5</h2><p>Desligue ou reinicie o PC. Esta versão não inclui o monitoramento da 2.0.</p><p>Windows 10 e 11 · 64 bits · Compatibilidade em testes</p></div>
 <aside><a class="download" id="download" href="https://github.com/fidoraimundo-stark/meliodas-software/releases/download/v1.5/LIGA_DESLIGA4.exe">↓ Baixar versão 1.5 (.exe)</a>
 <div class="download-count" aria-live="polite" aria-atomic="true" title="Downloads do instalador 1.5 no GitHub, incluindo repetições">
 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
 <strong id="dl-total"></strong><span id="dl-label">Consultando downloads…</span></div>
 <a class="release-link" href="https://github.com/fidoraimundo-stark/meliodas-software/releases/tag/v1.5">Ver lançamento no GitHub</a></aside></section>
-<p class="status" id="status" aria-live="polite"></p><section id="faq" class="section"><div class="eyebrow">DÚVIDAS FREQUENTES</div>
-<h2>Antes de começar</h2>
+<p class="status" id="status" aria-live="polite"></p><section id="faq" class="section"><div class="eyebrow">CENTRAL DE SUPORTE</div>
+<h2>Como podemos ajudar?</h2>
+<details><summary>Como instalar a versão pública?</summary><p>Em um computador Windows, <a href="#baixar">baixe o executável 1.5</a> e confira a origem no GitHub antes de abrir. Essa versão oferece desligamento e reinicialização. Salve seu trabalho antes de usar essas ações.</p></details>
+<details><summary>O download não começou. O que faço?</summary><p>Abra a <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/tag/v1.5">página da versão 1.5</a> e procure LIGA_DESLIGA4.exe em Assets. Se o Windows emitir um alerta, mantenha as proteções ativas e consulte o suporte antes de continuar.</p></details>
+<details><summary>Por que um sensor mostra N/D na versão de testes?</summary><p>Confira se o monitor está em execução e se há leituras recentes em Sensores. Para estimar a tomada, informe a eficiência da fonte e o consumo das outras peças. Alguns componentes não disponibilizam a potência.</p></details>
 <details><summary>O site consegue medir meu PC?</summary><p>Os gráficos usam dados simulados. Para fazer sua própria estimativa, informe na calculadora a potência média medida na tomada e a tarifa da conta de luz.</p></details>
 <details><summary>Uma fonte de 850 W consome 850 W o tempo todo?</summary><p>850 W é a capacidade nominal da fonte. O consumo varia conforme os componentes, a tarefa em execução e a eficiência da fonte.</p></details>
 <details><summary>Qual versão posso baixar?</summary><p>A <a href="#baixar">versão 1.5</a> oferece desligamento e reinicialização. O painel de energia faz parte da versão 2.0, ainda em testes. <a href="versoes.html" target="_blank" rel="noopener">Conheça as versões ↗</a></p></details>
-<details><summary>Como funciona o histórico de energia?</summary><p>O aplicativo estima a energia usada nos períodos com leituras válidas. O tempo sem leitura fica fora da soma. <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/GUIA.md">Consultar o guia ↗</a></p></details></section></main>
+<details><summary>Como funciona o histórico de energia?</summary><p>O aplicativo estima a energia usada nos períodos com leituras válidas. O tempo sem leitura fica fora da soma. <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/GUIA.md">Consultar o guia ↗</a></p></details><p>Precisa de mais ajuda? <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Veja como relatar um problema ↗</a></p></section></main>
 <footer><a href="versoes.html" target="_blank" rel="noopener" aria-label="Versões (abre em nova aba)">Histórico de versões ↗</a> · <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Relatar um problema</a><br>“Não acompanhe o futuro. Construa-o.”<br>© 2026 Meliodas Software · Genesis 2030</footer>
 <script>
 // Projeções calculadas localmente com o consumo médio na tomada.
@@ -193,6 +266,14 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";float:rig
   const reais=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
   const kwh=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:3});
   const messages=['Digite a potência em W, sem separador de milhar.','Digite uma tarifa válida, como 0,90.','Informe de 0 a 24 horas por dia.'];
+  get('alternative').oninput=calculate;
+  let period=30;
+  const periods=[...document.querySelectorAll('[data-days]')];
+  periods.forEach(btn=>btn.onclick=()=>{
+    period=Number(btn.dataset.days);
+    periods.forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
+    calculate();
+  });
   function calculate(){
     let error='';
     const [watts,rate,hours]=fields.map((el,i)=>{
@@ -210,10 +291,20 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";float:rig
       get('energy'+days).textContent=error?'—':(energy>0&&energy<.001?'< 0,001':kwh.format(energy))+' kWh';
       get('money'+days).textContent=error?'—':reais.format(energy*rate);
     }
+    const reduced=Number(get('alternative').value);
+    get('alt-label').textContent=kwh.format(reduced)+' h/dia';
+    const rows=[hours,reduced];
+    rows.forEach((h,i)=>{
+      const kwhValue=watts*h*period/1000,key=i?'b':'a';
+      get(key+'-hours').textContent=error?'—':kwh.format(h)+' h/dia';
+      get(key+'-total').textContent=error?'—':kwh.format(kwhValue)+' kWh · '+reais.format(kwhValue*rate);
+      document.querySelectorAll('.meter i')[i].style.width=(!error&&Math.max(hours,reduced)&&watts?100*h/Math.max(hours,reduced):0)+'%';
+    });
+    get('saved').textContent=error?'Revise os campos acima.':(hours>=reduced?'Economia estimada em ':'Custo adicional em ')+(period===1?'1 dia':period+' dias')+' · '+reais.format(watts*Math.abs(hours-reduced)*period*rate/1000);
   }
   fields.forEach(el=>el.addEventListener('input',calculate));
   slider.addEventListener('input',()=>{fields[2].value=slider.value.replace('.',',');calculate();});
-  get('example-reset').addEventListener('click',()=>{fields.forEach(el=>el.value=el.defaultValue);calculate();});
+  get('example-reset').addEventListener('click',()=>{get('alternative').value=6;fields.forEach(el=>el.value=el.defaultValue);periods[1].click();});
   calculate();
 })();
 
@@ -316,7 +407,45 @@ audio.addEventListener('click',async()=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSound();});
 let clickLock=0;const download=document.getElementById('download');download.addEventListener('pointerenter',()=>{if(Date.now()>clickLock)play(4);});download.addEventListener('click',()=>{clickLock=Date.now()+1800;play(9);status.textContent='Download solicitado ao GitHub.';});
-document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointerenter',()=>{if(Date.now()>clickLock)play(5);});el.addEventListener('click',()=>play(5));el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px');});});
+(()=>{
+ const $=s=>document.getElementById(s);
+ const views=[
+  [$('tour-title').textContent,$('tour-desc').textContent,[['CPU · 38 °C','41 W'],['GPU · 52 °C','26 W']]],
+  ['Sua rotina em números','Separe os gastos por atividade. Você pode corrigir uma sessão classificada pelo modo automático e exportar o histórico em CSV.',[['Uso leve · 20 h','1,8 kWh'],['Jogos · 12 h','4,2 kWh'],['Renderização · 5 h','1,5 kWh']]],
+  ['Da fonte à tomada','A potência dos componentes e a eficiência da fonte ajudam a estimar a energia que vem da tomada. Uma fonte de 850 W pode trabalhar muito abaixo desse valor.',[['CPU + GPU','47 W'],['Outras peças','40 W'],['Tomada · eficiência de 87%','100 W']]],
+  ['Alertas no momento certo','Configure avisos locais de temperatura e de carga estimada da fonte. Com o aplicativo aberto, os avisos continuam disponíveis mesmo com a janela minimizada.',[['Temperatura da CPU','Ativo'],['Temperatura da GPU','Ativo'],['Som ambiente','Desligado']]]
+ ];
+ let page=0;
+ function render(step){
+  page=(page+step+views.length)%views.length;
+  const [name,desc,rows]=views[page];
+  $('tour-title').textContent=name;$('tour-desc').textContent=desc;$('page-no').textContent='0'+(page+1)+' / 04';
+  $('screen-content').innerHTML=(page===0?'<svg viewBox="0 0 400 70" aria-hidden="true" fill="none" stroke-width="2"><path stroke="#203353" d="M0 12H400M0 36H400M0 60H400"/><path stroke="#60ceff" d="M0 36L24 32L46 11L66 34L90 25L122 27L145 8L171 30L200 26L221 37L252 18L270 11L299 34L335 28L352 9L373 27L400 17"/><path stroke="#aa97ff" d="M0 63L24 58L42 44L76 60L108 41L132 52L170 53L206 39L230 53L274 54L302 45L320 55L353 48L372 62L400 53"/></svg>':'')+rows.map(([label,value])=>'<div class="mock-row"><span>'+label+'</span><b>'+value+'</b></div>').join('');
+ }
+ $('prev').onclick=()=>render(-1);$('next').onclick=()=>render(1);render(0);
+ const tip=document.createElement('div');tip.id='bubble';tip.hidden=true;tip.setAttribute('role','tooltip');document.body.append(tip);
+ let timer,owner;
+ function hide(){clearTimeout(timer);tip.hidden=true;owner=null}
+ function show(el,delay){
+   hide();owner=el;timer=setTimeout(()=>{
+     if(owner!==el)return;
+     tip.textContent=el.dataset.tip;tip.hidden=false;
+     const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+     tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
+     tip.style.top=Math.max(8,r.top>h+14?r.top-h-10:r.bottom+10)+'px';
+   },delay)
+ }
+ const notes=['Navegação, vídeos e documentos.','Maior carga de GPU durante as partidas.','Exemplo de exportação de vídeo usando a CPU.','Carga sustentada na GPU. Para uso contínuo, ajuste a calculadora para 24 h.','Defina a potência da CPU e da GPU nos controles.','A demonstração alterna entre tarefas. O site não lê seu computador.'];
+ document.querySelectorAll('.modes button').forEach((el,i)=>el.dataset.tip=notes[i]);
+ Object.entries({'simulate-cost':'Usa a média das últimas amostras simuladas na tomada.','watts':'Informe a potência média na tomada, não a capacidade da fonte.','rate':'Use a tarifa por kWh da sua conta de energia.','hours':'Informe de 0 a 24 horas de uso diário.','motion':'Controle os gráficos animados, átomos e explosões.','audio':'Ative ou desligue o som ambiente de vento e piano.'}).forEach(([id,msg])=>$(id).dataset.tip=msg);
+ document.querySelectorAll('[data-tip]').forEach(el=>{
+   el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(el,4000)});
+   el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))show(el,4000)});
+   for(const evt of ['pointerleave','blur','click','input'])el.addEventListener(evt,hide);
+ });
+ addEventListener('scroll',hide,{passive:true});addEventListener('resize',hide);
+ addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+})();
 // Prévia ilustrativa. Não acessa sensores nem altera a calculadora.
 (()=>{
   const panel=document.querySelector('figure'), ring=panel.querySelector('.ring');
@@ -338,16 +467,19 @@ document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointere
   const sample=(cpu,gpu)=>[cpu,gpu,cpu+gpu+40,(cpu+gpu+40)/.87];
   const seed=[[23,14],[27,15],[20,14],[41,21],[28,16],[31,17],[22,14],[25,15],[36,20],[24,16],[21,15],[28,19],[38,18],[24,14],[30,16],[22,14],[32,18]];
   const modes=Array.from(panel.querySelectorAll('.modes button'));
-  const profiles=[(c,g)=>sample(c,g),(c,g)=>sample(34+c,102+g*6),(c,g)=>sample(83+c*2,14+g*2)];
+  const custom=document.getElementById('custom-fields'), note=document.getElementById('mode-note');
+  const inputs=[...custom.querySelectorAll('input')];
+  let current=0,autoTime=0;
+  const profiles=[(c,g)=>sample(c,g),(c,g)=>sample(34+c,102+g*6),(c,g)=>sample(83+c*2,14+g*2),(c,g)=>sample(9+Math.round(c/2),185+g*2),()=>sample(+inputs[0].value,+inputs[1].value)];
   let mode=0,series=seed.map(pair=>sample(...pair));
   const fmt=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
   let min,max;
   function scale(){
-    const [cpu,gpu,system,wall]=profiles[mode](12,10);
-    min=[cpu,gpu,system,wall]; max=profiles[mode](50,30);
+    const [cpu,gpu,system,wall]=profiles[current](12,10);
+    min=[cpu,gpu,system,wall]; max=profiles[current](50,30);
   }
   scale();
-  const y=(v,i)=>52-46*(v-min[i])/(max[i]-min[i]);
+  const y=(v,i)=>max[i]===min[i]?29:52-46*(v-min[i])/(max[i]-min[i]);
   let previous='', elapsed=0, last=0, frame=0, visible=true;
   function paint(f){
     const start=series[15], end=series[16];
@@ -359,7 +491,7 @@ document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointere
       total.textContent=values[2]+' W';
       ring.style.setProperty('--load',values[2]/850*280+'deg');
       load.textContent=fmt.format(values[2]/850*100)+'% de 850 W';
-      temps.textContent='CPU '+Math.round(31+values[0]*.18)+' °C · GPU '+Math.round(36+values[1]*(mode===1 ? .15 : .22))+' °C';
+      temps.textContent='CPU '+Math.round(31+values[0]*.18)+' °C · GPU '+Math.round(36+values[1]*(current===0 ? .22 : .12))+' °C';
     }
     graphs.forEach((g,i)=>{
       const edge=y(start[i]+(end[i]-start[i])*f,i).toFixed(2);
@@ -374,12 +506,13 @@ document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointere
   }
   function draw(now){
     if(now-last>=32){
+      if(mode===5&&(autoTime+=Math.min(100,now-last))>=10000){current=(current+1)%3;autoTime=0;update()}
       elapsed+=Math.min(100,now-last);last=now;
       if(elapsed>=1600){
         elapsed-=1600;
         const peak=Math.random()<.22;
         series.shift();
-        series.push(profiles[mode](Math.round(18+Math.random()*13+(peak?14:0)),Math.round(13+Math.random()*6+(peak?6:0))));
+        series.push(profiles[current](Math.round(18+Math.random()*13+(peak?14:0)),Math.round(13+Math.random()*6+(peak?6:0))));
       }
       paint(elapsed/1600);
     }
@@ -391,18 +524,30 @@ document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointere
       last=performance.now();frame=requestAnimationFrame(draw);
     }
   }
-  modes.forEach((button,i)=>button.addEventListener('click',()=>{
-    mode=i;
+  function select(i){
+    mode=i;autoTime=0;
     modes.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    custom.hidden=i!==4;
+    inputs.forEach(el=>el.nextElementSibling.textContent=el.value+' W');
+    current=i===5?0:i;
+    update();
+  }
+  function update(){
+    const i=current;
+    note.textContent=mode===5?'Automático · '+modes[i].textContent+' · Troca a cada 10 s com efeitos ativos.':
+      ['Navegação, vídeos e documentos.','Uma partida com maior uso da placa de vídeo.','Exportação de vídeo com uso intenso da CPU.','Carga contínua na GPU. Ajuste as horas na calculadora.','Ajuste a potência de cada componente.'][i];
     series=seed.map((_,k)=>profiles[i](seed[(k+i*3)%seed.length][0],seed[(k+i*5)%seed.length][1]));
-    elapsed=0;previous='';scale();paint(0);play(5);
-  }));
+    elapsed=0;previous='';scale();paint(0);
+  }
+  modes.forEach((button,i)=>button.addEventListener('click',()=>{select(i);play(5)}));
+  inputs.forEach(el=>el.addEventListener('input',()=>select(4)));
+  select(0);
   const watts=document.getElementById('watts'), info=document.getElementById('source-info');
   document.getElementById('simulate-cost').addEventListener('click',()=>{
     const value=series.reduce((sum,row)=>sum+row[3],0)/series.length;
     watts.value=fmt.format(value);
     watts.dispatchEvent(new Event('input',{bubbles:true}));
-    info.textContent=modes[mode].textContent+' · Média simulada na tomada de '+watts.value+' W. Ajuste a tarifa e as horas de uso.';
+    info.textContent=modes[mode].textContent+(mode===5?" ("+modes[current].textContent+")":"")+' · Média simulada na tomada de '+watts.value+' W. Ajuste a tarifa e as horas de uso.';
     info.hidden=false;
   });
   watts.addEventListener('input',()=>{info.hidden=true;});
@@ -418,6 +563,7 @@ document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointere
 // Fundo de partículas e explosões de luz.
 (()=>{
   const canvas=document.getElementById('particles'), ctx=canvas.getContext('2d');
+  const front=document.getElementById('clicks').getContext('2d');
   const motion=document.getElementById('motion'), preference=matchMedia('(prefers-reduced-motion: reduce)');
   let paused=preference.matches, w,h,dots=[], bursts=[], frame=0, last=0, next=0, side=0;
   const mouse={x:-9999,y:-9999};
@@ -428,7 +574,10 @@ document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointere
     canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
     canvas.style.width=w+'px';canvas.style.height=h+'px';
     ctx.setTransform(scale,0,0,scale,0,0);
-    dots=Array.from({length:w<600?45:100},()=>({
+    front.canvas.width=canvas.width;front.canvas.height=canvas.height;
+    front.canvas.style.width=w+'px';front.canvas.style.height=h+'px';front.setTransform(scale,0,0,scale,0,0);
+    dots=Array.from({length:w<600?88:Math.min(230,Math.max(150,Math.round(w*h/6200)))},(_,i)=>({
+      atom:i%4===0,fx:0,fy:0,size:random(5,10),phase:random(0,6.28),color:i%3?'#59c9ff':'#998aff',
       x:Math.random()*w,y:Math.random()*h,vx:random(-25,25),vy:random(-25,25)
     }));
     bursts=[]; next=performance.now()+550;
@@ -436,25 +585,26 @@ document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointere
   }
   const tones=['34,221,255','121,93,255','23,255,193','55,144,255'];
   function burst(now,x,y,touch=false){
-    if(bursts.length>=3)return;
+    if(bursts.length>=4){if(!touch){next=now+650;return} bursts.shift()}
     const n=side++, tint=tones[n%4], alt=tones[(n+1)%4];
     x=x??w*(n%2?random(.90,.99):random(.01,.10));
     y=y??h*random(.16,.86);
     const radius=Math.min(420,w*.54,h*.46)*(touch ? .72 : 1);
-    const sparks=Array.from({length:w<600?62:105},(_,i)=>{
+    const sparks=Array.from({length:touch?(w<600?32:54):(w<600?56:95)},(_,i)=>{
       const child=i%4===0, a=random(0,Math.PI*2);
       return {a,child,speed:random(.45,1.16),curl:random(-.4,.4),start:random(0,.07)+(child ? 0.24:0),
         width:random(.55,1.85),life:random(.44,.92)*(child ? 0.66:1),rgb:i%5===0?'208,248,255':child||i%3===0?alt:tint};
     });
-    bursts.push({x,y,start:now,radius,tint,alt,sparks,dx:(x>w/2?-1:1)*radius*.46,dy:(y>h/2?-1:1)*radius*.29});
+    bursts.push({x,y,touch,start:now,radius,tint,alt,sparks,dx:(x>w/2?-1:1)*radius*.46,dy:(y>h/2?-1:1)*radius*.29});
     next=now+random(1450,2250);
   }
   function explode(b,age){
-    const p=age/3200;
+    const ctx=b.touch?front:canvas.getContext('2d');
+    const p=age/(b.touch?1400:3200);
     ctx.save();ctx.translate(b.x,b.y);ctx.globalCompositeOperation='lighter';
     function flare(x,y,t,r,rgb){
       if(t<=0||t>=1)return;
-      const f=Math.min(1,t*10)*(1-t)**2;
+      const f=Math.min(1,t*10)*(1-t)**2*(b.touch ? .52 : 1);
       const d=r*(.32+t*.75);
       const glow=ctx.createRadialGradient(x,y,0,x,y,d);
       glow.addColorStop(0,'rgba('+rgb+',.82)');
@@ -494,25 +644,44 @@ document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointere
   let lastTouch=-1000;
   document.addEventListener('click',e=>{
     const now=performance.now();
-    if(paused||!e.detail||now-lastTouch<850||e.target.closest('button,a,input,label,figure,#calculadora,article,aside'))return;
+    if(paused||!e.detail||now-lastTouch<105)return;
     lastTouch=now;
     burst(now,e.clientX,e.clientY,true);
+    for(const p of dots){
+      const dx=p.x-e.clientX,dy=p.y-e.clientY,d=Math.hypot(dx,dy)||1;
+      if(d<235){const push=(1-d/235)*200;p.fx=dx/d*push;p.fy=dy/d*push;}
+    }
   });
   function paint(now,dt){
     ctx.clearRect(0,0,w,h);
+    front.clearRect(0,0,w,h);
+    const reach=w<650?135:200;
     for(const p of dots){
-      p.x=(p.x+p.vx*dt+w)%w;p.y=(p.y+p.vy*dt+h)%h;
-      ctx.fillStyle='#459dff88';ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);ctx.fill();
+      p.x=(p.x+(p.vx+p.fx)*dt+w)%w;p.y=(p.y+(p.vy+p.fy)*dt+h)%h;
+      p.fx*=Math.exp(-4*dt);p.fy*=Math.exp(-4*dt);
       const dist=Math.hypot(p.x-mouse.x,p.y-mouse.y);
-      if(dist<160&&!paused){
-        ctx.strokeStyle='rgba(65,160,255,'+((1-dist/160)*.45)+')';
+      const near=paused?0:Math.max(0,1-dist/reach);
+      if(near){
+        ctx.strokeStyle='rgba(90,204,255,'+near*.77+')';ctx.lineWidth=.8;
         ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();
       }
+      if(p.atom||near>.46){
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.phase+now*.00012);
+        ctx.globalAlpha=.41+near*.52;ctx.strokeStyle=p.color;ctx.lineWidth=.8;
+        const r=p.size+near*4;
+        for(let i=0;i<3;i++){
+          ctx.beginPath();ctx.ellipse(0,0,r,r*.37,i*Math.PI/3,0,Math.PI*2);ctx.stroke();
+        }
+        const angle=p.phase+now*.0018;
+        ctx.fillStyle='#b5f6ff';ctx.beginPath();ctx.arc(Math.cos(angle)*r,Math.sin(angle)*r*.37,1.15,0,Math.PI*2);ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle=near?'#88faff':'#459dff88';ctx.beginPath();ctx.arc(p.x,p.y,1.25+near,0,Math.PI*2);ctx.fill();
     }
     if(paused)return;
     if(now>=next)burst(now);
-    bursts=bursts.filter(b=>now-b.start<3200);
-    for(const b of bursts)explode(b,now-b.start);
+    bursts=bursts.filter(b=>now-b.start<(b.touch?1400:3200));
+    for(const b of bursts)explode(b,Math.max(0,now-b.start));
   }
   function draw(now){
     if(now-last>=32){paint(now,Math.min(.06,(now-last)/1000));last=now;}
@@ -531,6 +700,7 @@ document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointere
   document.addEventListener('visibilitychange',sync);
   window.addEventListener('resize',resize);
   window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+  window.addEventListener('pointerup',e=>{if(e.pointerType==='touch')mouse.x=mouse.y=-9999;});
   document.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-9999;});
   resize();sync();
 })();
@@ -567,3 +737,4 @@ document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointere
 </script>
 </body>
 </html>
+
