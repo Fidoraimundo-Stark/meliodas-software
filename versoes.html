@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versões do Quantum Power | Meliodas Software</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 90% 600px at 80% 0,#102b56,transparent),#050711;color:#f2f7ff;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+main,header,footer{max-width:960px;margin:auto;padding:24px 5%}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header{justify-content:space-between;border-bottom:1px solid #243553}small{letter-spacing:2px;color:#73ceff;font-weight:bold}a{color:#9adbff;text-underline-offset:4px}
+h1{font-size:clamp(37px,6vw,64px);line-height:1.05;letter-spacing:-.05em;margin:16px 0}h1 span{color:#59b7ff}p{color:#bdd0e8;margin:6px 0}nav{margin:24px 0 10px;gap:7px}button{background:#0e1a30;color:#bacfea;border:1px solid #2e5078;font:inherit;cursor:pointer;border-radius:24px;padding:8px 15px}button[aria-pressed=true]{background:#70dcff;color:#061220}button:hover{border-color:#72daff}#count{font-size:14px;color:#8daed1;margin-bottom:24px}
+article{--c:#53ebc6;display:grid;grid-template-columns:160px 1fr;gap:12px;position:relative;border-left:1px solid #254266;padding:0 0 20px 24px;margin-left:6px}
+article[data-phase=Beta]{--c:#b19aff}article[data-phase=Alpha]{--c:#63baff}article[data-phase=Origens]{--c:#ffc46f}article:before{content:"";position:absolute;left:-5px;top:12px;width:9px;height:9px;background:var(--c);box-shadow:0 0 14px var(--c);border-radius:50%}
+article[hidden]{display:none}article div{color:var(--c);font-weight:700;padding-top:4px}section{background:linear-gradient(120deg,#101f37,#0b1425);border:1px solid #243b59;border-radius:18px;padding:18px 22px}h2{font-size:20px;line-height:1.25;margin:0 0 8px}
+footer{padding-bottom:50px} @media(max-width:680px){article{grid-template-columns:1fr;padding-left:17px}section{padding:15px}button{font-size:14px;padding:8px 11px}}
+</style>
+<header><small>⚛ MELODIAS SOFTWARE</small><a href="./">← Voltar ao site</a></header>
+<main><small>QUANTUM POWER · GENESIS 2030</small>
+<h1>Histórico de <span>versões</span></h1>
+<p>Dos dois botões da versão 1.5 ao monitor de energia da 2.0. Explore as mudanças, da mais recente à primeira.</p>
+<p>A RC 3.3 segue em testes. <a href="./#baixar">Baixar a versão pública 1.5</a></p>
+<nav aria-label="Filtrar por fase"><button aria-pressed="true">Todas</button><button aria-pressed="false">RC</button><button aria-pressed="false">Beta</button><button aria-pressed="false">Alpha</button><button aria-pressed="false">Origens</button></nav>
+<div id="count" role="status"></div>
+<article data-phase="RC"><div>RC 3.3</div><section><h2>Recuperação do histórico</h2><p>A gravação passou a usar transações. O diagnóstico portátil ganhou retomada por segmentos e o painel passou a aceitar diferentes ritmos de coleta. O fechamento também passou a cancelar ações pendentes.</p></section></article>
+<article data-phase="RC"><div>RC 3.2</div><section><h2>Tempo medido com mais clareza</h2><p>O histórico separou períodos com leituras das lacunas. Chegaram o volume ambiente independente, registros de planos de energia e diagnósticos de abertura duplicada.</p></section></article>
+<article data-phase="RC"><div>RC 3.1</div><section><h2>Leitura em unidades externas</h2><p>A seleção de arquivos com horários empatados em exFAT foi revista. O aplicativo passou a lidar melhor com datas inválidas e preferências danificadas.</p></section></article>
+<article data-phase="RC"><div>RC 3</div><section><h2>Arquivos diários e atualização</h2><p>Os registros do monitor passaram a ser organizados por dia. O kit separou instalação nova de atualização e incluiu opções de retenção dos arquivos.</p></section></article>
+<article data-phase="RC"><div>RC 2</div><section><h2>Recuperação da janela</h2><p>O kit ganhou uma opção para restaurar o painel antigo e um atalho para localizar os relatórios de validação. Os testes passaram a ser iniciados separadamente.</p></section></article>
+<article data-phase="RC"><div>RC 1</div><section><h2>Primeira candidata</h2><p>A compilação reuniu instalador, verificações de integridade e avisos de licença. O ensaio local acompanhou sensores, consumo de recursos e áudio.</p></section></article>
+<article data-phase="Beta"><div>Beta 1.2</div><section><h2>Teste de longa duração</h2><p>O monitor integrado concentrou a coleta em CPU e GPU. Um atalho no Windows permitiu iniciar o teste de 24 horas.</p></section></article>
+<article data-phase="Beta"><div>Beta 1.1.3</div><section><h2>Som ambiente</h2><p>O painel ganhou áudio de fundo opcional, com reprodução durante a minimização e interrupção ao sair.</p></section></article>
+<article data-phase="Beta"><div>Beta 1.1.2</div><section><h2>Átomos interativos</h2><p>O cursor passou a ligar os átomos nas laterais e no topo do painel, com um som suave opcional.</p></section></article>
+<article data-phase="Beta"><div>Beta 1.1.1</div><section><h2>Menos movimento na tela</h2><p>Uma opção permitiu ocultar os átomos menores e manter apenas o símbolo principal.</p></section></article>
+<article data-phase="Beta"><div>Beta 1.1</div><section><h2>Visual inspirado no site</h2><p>O painel adotou um fundo animado, cores distintas para CPU e GPU e um controle para desligar o movimento.</p></section></article>
+<article data-phase="Beta"><div>Beta 1.0</div><section><h2>Validação no Windows</h2><p>A primeira Beta reuniu o instalador e o monitor integrado. O kit de validação comparou sensores e painel e mediu CPU e memória com a janela aberta e minimizada.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 04.6</div><section><h2>Curvas mais suaves</h2><p>A ponta de cada gráfico passou a se mover em transições de 160 ms. Alertas e histórico continuaram usando as leituras originais.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 04.5</div><section><h2>Outra via para os sensores</h2><p>No modo automático, o painel passou a consultar o WMI local do monitor quando o CSV ficava atrasado. Uma ferramenta ajudou a diagnosticar a conexão.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 04.4</div><section><h2>Modo automático persistente</h2><p>A escolha do modo automático passou a ser salva na hora. A tela anual e a posição dos avisos nos gráficos também foram corrigidas.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 04.3</div><section><h2>Histórico de 12 meses</h2><p>A visão anual agrupou o consumo por mês, com médias dos meses registrados e exportação mensal em CSV.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 04.2</div><section><h2>Alertas configuráveis</h2><p>Temperaturas e carga estimada da fonte ganharam limites editáveis, tons de aviso e um histórico dos últimos 20 alertas da sessão.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 04.1</div><section><h2>Painel mais ágil</h2><p>A leitura dos arquivos passou para segundo plano, com rolagem animada dos gráficos enquanto o monitor coleta os dados.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 04.0</div><section><h2>Histórico local</h2><p>O SQLite passou a guardar o consumo por dia. O painel ganhou consultas por período e exportação para CSV.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 03.9</div><section><h2>Ajuda dentro do gráfico</h2><p>Ao clicar em um gráfico sem dados, o usuário passou a encontrar orientações para configurar as peças e os sensores.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 03.8</div><section><h2>Reutilização do monitor</h2><p>A detecção passou a consultar o processo e a pasta do monitor já aberto para aproveitar os registros recentes e evitar outra instância.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 03.7</div><section><h2>Leituras parciais</h2><p>O medidor passou a mostrar CPU e GPU mesmo sem todos os dados da fonte. Em janelas estreitas, os gráficos passaram a ficar empilhados.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 03.6</div><section><h2>Reconexão dos sensores</h2><p>A revisão da detecção de processos buscou reduzir avisos incorretos de monitor aberto. O painel permitiu tentar a conexão novamente.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 03.5</div><section><h2>Painel de energia</h2><p>A área de otimização foi redesenhada para facilitar a escolha de perfis e a restauração do plano anterior.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 03.4</div><section><h2>Planos do Windows</h2><p>O aplicativo passou a usar os planos de energia existentes e a guardar uma cópia da escolha anterior.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 03.3</div><section><h2>Quatro gráficos</h2><p>CPU, GPU, sistema e tomada ganharam gráficos independentes com escala automática e estatísticas dos últimos 60 segundos.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 03.2</div><section><h2>Uma janela por vez</h2><p>O segundo clique no executável passou a procurar a janela existente, evitando abrir outra cópia do painel.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 03.1</div><section><h2>Controle do monitor integrado</h2><p>Os testes acompanharam a bandeja do Windows e o fechamento do monitor iniciado pelo aplicativo, preservando monitores externos.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 03</div><section><h2>Calculadora de consumo</h2><p>O painel ganhou cálculos de energia e custo. O kit Standalone testou a distribuição do aplicativo junto com o monitor.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 02.1</div><section><h2>Validação do cadastro</h2><p>O formulário da fonte passou a conferir os dados preenchidos e a data de compra.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 02</div><section><h2>Minha fonte</h2><p>O painel ganhou uma área própria para cadastrar informações da fonte de alimentação.</p></section></article>
+<article data-phase="Alpha"><div>Alpha 01</div><section><h2>Indicador de carga</h2><p>O painel de energia destacou a carga estimada da fonte por cores, com campos para eficiência, tarifa e horas de uso.</p></section></article>
+<article data-phase="Origens"><div>Energy</div><section><h2>Da temperatura à potência</h2><p>Uma janela dedicada passou a usar a potência dos componentes para estimar o consumo do computador.</p></section></article>
+<article data-phase="Origens"><div>Custom</div><section><h2>Monitor sobre outras janelas</h2><p>O protótipo permitiu escolher cores e posicionar um painel de monitoramento sobre outros aplicativos.</p></section></article>
+<article data-phase="Origens"><div>Design</div><section><h2>Ajustes do painel</h2><p>O aplicativo reuniu configurações de aparência e controles de energia, incluindo a suspensão do computador.</p></section></article>
+<article data-phase="Origens"><div>CSV</div><section><h2>Leitura de registros</h2><p>O protótipo passou a buscar as medições do LibreHardwareMonitor na pasta selecionada pelo usuário.</p></section></article>
+<article data-phase="Origens"><div>Quantum Power 2.0</div><section><h2>Primeiros testes</h2><p>O protótipo combinou agendamento, cancelamento, sons e leitura dos sensores na mesma janela.</p></section></article>
+<article data-phase="Origens"><div>Versão 1.5</div><section><h2>O começo</h2><p>Tudo começou com dois botões para desligar e reiniciar o computador. Esta é a versão disponível para download.</p></section></article>
+</main><footer><a href="#top">Voltar ao topo ↑</a><p>Não acompanhe o futuro. Construa-o.</p></footer>
+<script>
+const buttons=document.querySelectorAll('button'),rows=document.querySelectorAll('article');
+function filter(active){
+  let n=0;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===active)));
+  rows.forEach(row=>{row.hidden=active!==buttons[0]&&row.dataset.phase!==active.textContent;if(!row.hidden)n++;});
+  document.getElementById('count').textContent=n+' de '+rows.length+' registros';
+}
+buttons.forEach(b=>b.onclick=()=>filter(b));filter(buttons[0]);
+</script></html>
