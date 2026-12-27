@@ -82,19 +82,20 @@ figcaption span::before{content:"";display:inline-block;width:7px;height:7px;bor
 .charts polyline{stroke-linejoin:round;stroke-linecap:round}
 .charts svg{overflow:visible}
 @media(max-width:380px){figcaption{font-size:11px}.charts{gap:6px}.charts>div{padding:6px}.charts strong{font-size:11px}}
+.hero>div:first-child,.section>h2,.section>p,.settings{text-shadow:0 1px 4px #050711,0 0 10px #050711,0 0 18px #050711}
 </style>
 </head>
 <body>
 <canvas id="particles" aria-hidden="true"></canvas>
 <header><div class="brand"><div class="mark"><div class="atom" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="orbit"></div><div class="core"></div></div></div><strong>MELODIAS SOFTWARE</strong></div>
-<button class="audio" id="motion" type="button">Pausar efeitos</button><nav aria-label="Menu"><a href="#recursos">Recursos</a><a href="#baixar">Baixar 1.5</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Suporte</a><button class="audio" id="audio" aria-pressed="false">🔇 Ativar áudio</button></nav></header>
+<button class="audio" id="motion" type="button">Pausar efeitos</button><nav aria-label="Menu"><a href="versoes.html" target="_blank" rel="noopener" aria-label="Versões (abre em nova aba)">Versões ↗</a><a href="#baixar">Baixar 1.5</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Suporte</a><button class="audio" id="audio" aria-pressed="false">🔇 Ativar áudio</button></nav></header>
 <main>
 <section class="hero">
 <div><div class="version">RC 3.3 EM TESTES · WINDOWS X64</div>
 <h1>Quantum<br>Power <span>2.0</span></h1>
 <p class="lead">Acompanhe a potência e a temperatura da CPU e da GPU. Veja como o uso do seu PC muda a estimativa da conta de luz.</p>
 <p>A versão 2.0 ainda não está disponível para download.</p>
-<div class="actions"><a class="primary" href="#calculadora">Calcular meu gasto ↓</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/GUIA.md">Ler o guia ↗</a></div></div>
+<div class="actions"><a class="primary" href="#calculadora">Calcular meu gasto ↓</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/GUIA.md">Ler o guia ↗</a><a href="#recursos">Recursos ↓</a></div></div>
 <figure><figcaption><b>Prévia do painel</b><span>Dados simulados</span></figcaption>
 <div class="summary"><div class="ring"><strong>76 W</strong><small>Sistema estimado</small></div><p>Carga estimada da fonte<b>8,9% de 850 W</b><span id="demo-temp">CPU 35 °C · GPU 39 °C</span></p></div>
 <div class="charts"><div style="color:#51ceff"><b>CPU</b><strong>22 W</strong><svg viewBox="0 0 200 58" aria-hidden="true"><defs><linearGradient id="g0" x2="0" y2="1"><stop stop-color="#51ceff" stop-opacity=".35"/><stop offset="1" stop-color="#51ceff" stop-opacity="0"/></linearGradient></defs><path d="M0 14H200M0 34H200M0 54H200" stroke="#273c56" stroke-dasharray="3 4"/><polygon points="0,58 0,46 17,39 27,43 40,14 51,33 64,29 78,42 95,20 110,38 130,41 145,34 161,9 174,28 188,31 200,25 200,58" fill="url(#g0)"/><polyline points="0,46 17,39 27,43 40,14 51,33 64,29 78,42 95,20 110,38 130,41 145,34 161,9 174,28 188,31 200,25" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
@@ -138,7 +139,7 @@ figcaption span::before{content:"";display:inline-block;width:7px;height:7px;bor
 <strong id="dl-total"></strong><span id="dl-label">Consultando downloads…</span></div>
 <a class="release-link" href="https://github.com/fidoraimundo-stark/meliodas-software/releases/tag/v1.5">Ver lançamento no GitHub</a></aside></section>
 <p class="status" id="status" aria-live="polite"></p></main>
-<footer><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/VERSOES.md">Histórico de versões</a> · <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Relatar um problema</a><br>“Não acompanhe o futuro. Construa-o.”<br>© 2026 Meliodas Software · Genesis 2030</footer>
+<footer><a href="versoes.html" target="_blank" rel="noopener" aria-label="Versões (abre em nova aba)">Histórico de versões ↗</a> · <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Relatar um problema</a><br>“Não acompanhe o futuro. Construa-o.”<br>© 2026 Meliodas Software · Genesis 2030</footer>
 <script>
 // Projeções calculadas localmente com o consumo médio na tomada.
 (()=>{
@@ -345,42 +346,70 @@ document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointere
     bursts=[]; next=performance.now()+550;
     paint(0,0);
   }
-  function burst(now){
-    const cyan=side%2===0;
-    const x=w*(cyan?random(.02,.075):random(.925,.98));
-    const y=h*random(.23,.81);
-    const radius=Math.min(330,w*.43,h*.38);
-    const sparks=Array.from({length:w<600?40:82},(_,i)=>{
-      const angle=random(0,2*Math.PI), speed=random(.37,1.15);
-      return {x:Math.cos(angle)*speed,y:Math.sin(angle)*speed,
-        width:random(.6,2), life:random(.62,1),color:i%4===0?'#b2faff':cyan?'#22dafa':'#599aff'};
+  const tones=['34,221,255','121,93,255','23,255,193','55,144,255'];
+  function burst(now,x,y,touch=false){
+    if(bursts.length>=3)return;
+    const n=side++, tint=tones[n%4], alt=tones[(n+1)%4];
+    x=x??w*(n%2?random(.90,.99):random(.01,.10));
+    y=y??h*random(.16,.86);
+    const radius=Math.min(420,w*.54,h*.46)*(touch ? .72 : 1);
+    const sparks=Array.from({length:w<600?62:105},(_,i)=>{
+      const child=i%4===0, a=random(0,Math.PI*2);
+      return {a,child,speed:random(.45,1.16),curl:random(-.4,.4),start:random(0,.07)+(child ? 0.24:0),
+        width:random(.55,1.85),life:random(.44,.92)*(child ? 0.66:1),rgb:i%5===0?'208,248,255':child||i%3===0?alt:tint};
     });
-    bursts.push({x,y,radius,sparks,start:now,tint:cyan?'0,192,255':'51,108,255'});
-    side++;next=now+random(3700,5300);
+    bursts.push({x,y,start:now,radius,tint,alt,sparks,dx:(x>w/2?-1:1)*radius*.46,dy:(y>h/2?-1:1)*radius*.29});
+    next=now+random(1450,2250);
   }
   function explode(b,age){
-    const p=age/3200,fade=Math.min(1,p*12)*(1-p)**2;
-    const r=b.radius*(1-(1-p)**3);
+    const p=age/3200;
     ctx.save();ctx.translate(b.x,b.y);ctx.globalCompositeOperation='lighter';
-    const halo=ctx.createRadialGradient(0,0,0,0,0,b.radius*(.32+p));
-    halo.addColorStop(0,'rgba('+b.tint+',.52)');
-    halo.addColorStop(.38,'rgba('+b.tint+',.19)');
-    halo.addColorStop(1,'rgba('+b.tint+',0)');
-    ctx.globalAlpha=fade*.76;ctx.fillStyle=halo;
-    ctx.fillRect(-b.radius*1.4,-b.radius*1.4,b.radius*2.8,b.radius*2.8);
-    ctx.strokeStyle='rgba('+b.tint+',.5)';ctx.lineWidth=1.3;
-    ctx.beginPath();ctx.arc(0,0,r*.8,0,Math.PI*2);ctx.stroke();
+    function flare(x,y,t,r,rgb){
+      if(t<=0||t>=1)return;
+      const f=Math.min(1,t*10)*(1-t)**2;
+      const d=r*(.32+t*.75);
+      const glow=ctx.createRadialGradient(x,y,0,x,y,d);
+      glow.addColorStop(0,'rgba('+rgb+',.82)');
+      glow.addColorStop(.27,'rgba('+rgb+',.32)');
+      glow.addColorStop(1,'rgba('+rgb+',0)');
+      ctx.fillStyle=glow;ctx.globalAlpha=f;
+      ctx.fillRect(x-d,y-d,d*2,d*2);
+      for(const k of [.59,.9]){
+        ctx.globalAlpha=f*.6;ctx.strokeStyle='rgb('+rgb+')';ctx.lineWidth=1.3;
+        ctx.beginPath();ctx.arc(x,y,k*r*(1-(1-t)**4),0,Math.PI*2);ctx.stroke();
+        ctx.lineWidth=7;ctx.globalAlpha=f*.09;ctx.stroke();
+      }
+    }
+    flare(0,0,p,b.radius,b.tint);
+    flare(b.dx,b.dy,(p-.24)*1.6,b.radius*.48,b.alt);
+    ctx.lineCap='round';
     for(const s of b.sparks){
-      if(p>=s.life)continue;
-      const x=s.x*r,y=s.y*r+34*p*p;
-      const tail=.3*(1-p)**4;
-      ctx.globalAlpha=fade*(1-p/s.life);
-      ctx.lineWidth=s.width;ctx.strokeStyle=s.color;
-      ctx.beginPath();ctx.moveTo(x*(1-tail),y*(1-tail));ctx.lineTo(x,y);ctx.stroke();ctx.lineWidth=s.width*4;ctx.globalAlpha*=.15;ctx.stroke();ctx.globalAlpha*=6;
-      ctx.fillStyle='#b5faff';ctx.beginPath();ctx.arc(x,y,s.width,0,Math.PI*2);ctx.fill();
+      const u=(p-s.start)/s.life;
+      if(u<=0||u>=1)continue;
+      const ox=s.child?b.dx:0,oy=s.child?b.dy:0;
+      const power=b.radius*s.speed*(s.child ? 0.5:1);
+      const opacity=Math.min(1,u*8)*(1-u)**1.65;
+      let x,y;
+      ctx.beginPath();
+      for(let i=0;i<=3;i++){
+        const t=Math.max(0,u-(3-i)*.033);
+        const a=s.a+s.curl*t,r=power*(1-(1-t)**3);
+        x=ox+r*Math.cos(a);y=oy+r*Math.sin(a)+power*.24*t*t;
+        ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle='rgb('+s.rgb+')';ctx.lineWidth=s.width*4;ctx.globalAlpha=opacity*.14;ctx.stroke();
+      ctx.lineWidth=s.width;ctx.globalAlpha=opacity*.9;ctx.stroke();
+      ctx.fillStyle='#cefaff';ctx.beginPath();ctx.arc(x,y,s.width*1.12,0,Math.PI*2);ctx.fill();
     }
     ctx.restore();
   }
+  let lastTouch=-1000;
+  document.addEventListener('click',e=>{
+    const now=performance.now();
+    if(paused||!e.detail||now-lastTouch<850||e.target.closest('button,a,input,label,figure,#calculadora,article,aside'))return;
+    lastTouch=now;
+    burst(now,e.clientX,e.clientY,true);
+  });
   function paint(now,dt){
     ctx.clearRect(0,0,w,h);
     for(const p of dots){
