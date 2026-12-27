@@ -30,7 +30,7 @@ figure{margin:0;background:linear-gradient(145deg,#101e34,#071021);border:1px so
 figcaption,.charts>div{font-size:14px}
 figcaption{display:flex;justify-content:space-between;gap:10px;color:#a9c8e9}
 .summary{padding:24px 0;justify-content:center;gap:8%}
-.ring{display:grid;place-content:center;text-align:center;border-radius:50%;width:136px;aspect-ratio:1;background:radial-gradient(closest-side,#0b172a 86%,transparent 88%),conic-gradient(from 220deg,#4fe2bb 0 25deg,#21456b 25deg 280deg,transparent 280deg)}
+.ring{display:grid;place-content:center;text-align:center;border-radius:50%;width:136px;aspect-ratio:1;background:radial-gradient(closest-side,#0b172a 86%,transparent 88%),conic-gradient(from 220deg,#4fe2bb 0 var(--load,25deg),#21456b var(--load,25deg) 280deg,transparent 280deg)}
 .ring strong{font-size:30px;color:#4fe2bb}.ring small{color:#b9d5ef}
 .summary p{font-size:14px}.summary b{display:block;color:white;font-size:21px}
 .charts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.charts>div{padding:12px;border:1px solid #233c58;border-radius:11px;background:#0c1729}.charts strong{float:right}.charts svg{display:block;width:100%;margin-top:8px}
@@ -74,6 +74,14 @@ html.quiet *,html.quiet *::before{animation:none!important;transition:none!impor
 #calc-note{margin:10px 0 0;font-size:14px}
 @media(max-width:900px){.sim{grid-template-columns:1fr}}
 @media(max-width:500px){.field{align-items:stretch;flex-direction:column;gap:6px}.unit input{flex:1;text-align:left}.unit{padding:10px}.settings small{font-size:13px}}
+
+figure{font-variant-numeric:tabular-nums}
+.ring small{max-width:84px;justify-self:center;line-height:1.1}
+@media(max-width:550px){.ring small{font-size:11px;max-width:68px}}
+figcaption span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#51dfc3;box-shadow:0 0 8px #51dfc38c;margin-right:7px;vertical-align:2px}
+.charts polyline{stroke-linejoin:round;stroke-linecap:round}
+.charts svg{overflow:visible}
+@media(max-width:380px){figcaption{font-size:11px}.charts{gap:6px}.charts>div{padding:6px}.charts strong{font-size:11px}}
 </style>
 </head>
 <body>
@@ -87,8 +95,8 @@ html.quiet *,html.quiet *::before{animation:none!important;transition:none!impor
 <p class="lead">Acompanhe a potência e a temperatura da CPU e da GPU. Veja como o uso do seu PC muda a estimativa da conta de luz.</p>
 <p>A versão 2.0 ainda não está disponível para download.</p>
 <div class="actions"><a class="primary" href="#calculadora">Calcular meu gasto ↓</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/GUIA.md">Ler o guia ↗</a></div></div>
-<figure><figcaption><b>Prévia do painel</b><span>Dados de exemplo</span></figcaption>
-<div class="summary"><div class="ring"><strong>76 W</strong><small>Sistema estimado</small></div><p>Carga estimada da fonte<b>8,9% de 850 W</b>CPU 35 °C · GPU 39 °C</p></div>
+<figure><figcaption><b>Prévia do painel</b><span>Dados simulados</span></figcaption>
+<div class="summary"><div class="ring"><strong>76 W</strong><small>Sistema estimado</small></div><p>Carga estimada da fonte<b>8,9% de 850 W</b><span id="demo-temp">CPU 35 °C · GPU 39 °C</span></p></div>
 <div class="charts"><div style="color:#51ceff"><b>CPU</b><strong>22 W</strong><svg viewBox="0 0 200 58" aria-hidden="true"><defs><linearGradient id="g0" x2="0" y2="1"><stop stop-color="#51ceff" stop-opacity=".35"/><stop offset="1" stop-color="#51ceff" stop-opacity="0"/></linearGradient></defs><path d="M0 14H200M0 34H200M0 54H200" stroke="#273c56" stroke-dasharray="3 4"/><polygon points="0,58 0,46 17,39 27,43 40,14 51,33 64,29 78,42 95,20 110,38 130,41 145,34 161,9 174,28 188,31 200,25 200,58" fill="url(#g0)"/><polyline points="0,46 17,39 27,43 40,14 51,33 64,29 78,42 95,20 110,38 130,41 145,34 161,9 174,28 188,31 200,25" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
 <div style="color:#a496ff"><b>GPU</b><strong>14 W</strong><svg viewBox="0 0 200 58" aria-hidden="true"><defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#a496ff" stop-opacity=".35"/><stop offset="1" stop-color="#a496ff" stop-opacity="0"/></linearGradient></defs><path d="M0 14H200M0 34H200M0 54H200" stroke="#273c56" stroke-dasharray="3 4"/><polygon points="0,58 0,38 19,37 31,23 46,32 59,29 72,33 84,31 99,18 115,31 133,36 147,28 161,31 178,20 191,30 200,31 200,58" fill="url(#g1)"/><polyline points="0,38 19,37 31,23 46,32 59,29 72,33 84,31 99,18 115,31 133,36 147,28 161,31 178,20 191,30 200,31" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
 <div style="color:#45e6bd"><b>Sistema</b><strong>76 W</strong><svg viewBox="0 0 200 58" aria-hidden="true"><defs><linearGradient id="g2" x2="0" y2="1"><stop stop-color="#45e6bd" stop-opacity=".35"/><stop offset="1" stop-color="#45e6bd" stop-opacity="0"/></linearGradient></defs><path d="M0 14H200M0 34H200M0 54H200" stroke="#273c56" stroke-dasharray="3 4"/><polygon points="0,58 0,39 17,36 29,32 40,12 55,27 70,35 82,38 98,14 117,32 131,37 148,30 161,11 174,23 188,28 200,25 200,58" fill="url(#g2)"/><polyline points="0,39 17,36 29,32 40,12 55,27 70,35 82,38 98,14 117,32 131,37 148,30 161,11 174,23 188,28 200,25" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
@@ -244,6 +252,80 @@ audio.addEventListener('click',async()=>{
 });
 let clickLock=0;const download=document.getElementById('download');download.addEventListener('pointerenter',()=>{if(Date.now()>clickLock)play(4);});download.addEventListener('click',()=>{clickLock=Date.now()+1800;play(9);status.textContent='Download solicitado ao GitHub.';});
 document.querySelectorAll('.feature').forEach(el=>{el.addEventListener('pointerenter',()=>{if(Date.now()>clickLock)play(5);});el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px');});});
+// Prévia ilustrativa. Não acessa sensores nem altera a calculadora.
+(()=>{
+  const panel=document.querySelector('figure'), ring=panel.querySelector('.ring');
+  const total=ring.querySelector('strong'), load=panel.querySelector('.summary b');
+  const temps=document.getElementById('demo-temp');
+  const graphs=Array.from(panel.querySelectorAll('.charts>div'),card=>{
+    const svg=card.querySelector('svg');
+    const dots=[5.8,2.5].map((r,i)=>{
+      const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('r',r);
+      dot.setAttribute('cx','197');
+      dot.setAttribute('fill','currentColor');
+      dot.setAttribute('opacity',i?'1':'.19');
+      svg.append(dot);
+      return dot;
+    });
+    return {dots,line:svg.querySelector('polyline'),area:svg.querySelector('polygon'),value:card.querySelector('strong')};
+  });
+  const sample=(cpu,gpu)=>[cpu,gpu,cpu+gpu+40,(cpu+gpu+40)/.87];
+  const series=[[23,14],[27,15],[20,14],[41,21],[28,16],[31,17],[22,14],[25,15],[36,20],[24,16],[21,15],[28,19],[38,18],[24,14],[30,16],[22,14],[32,18]].map(pair=>sample(...pair));
+  const fmt=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const min=[12,10,62,62/.87], max=[50,30,112,112/.87];
+  const y=(v,i)=>52-46*(v-min[i])/(max[i]-min[i]);
+  let previous='', elapsed=0, last=0, frame=0, visible=true;
+  function paint(f){
+    const start=series[15], end=series[16];
+    const mix=i=>Math.round(start[i]+(end[i]-start[i])*f);
+    const values=sample(mix(0),mix(1));
+    if(previous!==values[0]+'-'+values[1]){
+      previous=values[0]+'-'+values[1];
+      graphs.forEach((g,i)=>g.value.textContent=(i===3?fmt.format(values[i]):values[i])+' W');
+      total.textContent=values[2]+' W';
+      ring.style.setProperty('--load',values[2]/850*280+'deg');
+      load.textContent=fmt.format(values[2]/850*100)+'% de 850 W';
+      temps.textContent='CPU '+Math.round(31+values[0]*.18)+' °C · GPU '+Math.round(36+values[1]*.22)+' °C';
+    }
+    graphs.forEach((g,i)=>{
+      const edge=y(start[i]+(end[i]-start[i])*f,i).toFixed(2);
+      const pts=['0,'+y(series[0][i]+(series[1][i]-series[0][i])*f,i).toFixed(2)];
+      for(let k=1;k<=15;k++)pts.push(((k-f)*197/15).toFixed(2)+','+y(series[k][i],i).toFixed(2));
+      pts.push('197,'+edge);
+      const line=pts.join(' ');
+      g.line.setAttribute('points',line);
+      g.area.setAttribute('points','0,58 '+line+' 197,58');
+      for(const dot of g.dots)dot.setAttribute('cy',edge);
+    });
+  }
+  function draw(now){
+    if(now-last>=32){
+      elapsed+=Math.min(100,now-last);last=now;
+      if(elapsed>=1600){
+        elapsed-=1600;
+        const peak=Math.random()<.22;
+        series.shift();
+        series.push(sample(Math.round(18+Math.random()*13+(peak?14:0)),Math.round(13+Math.random()*6+(peak?6:0))));
+      }
+      paint(elapsed/1600);
+    }
+    frame=requestAnimationFrame(draw);
+  }
+  function sync(){
+    cancelAnimationFrame(frame);
+    if(visible&&!document.hidden&&!document.documentElement.classList.contains('quiet')){
+      last=performance.now();frame=requestAnimationFrame(draw);
+    }
+  }
+  new MutationObserver(sync).observe(document.documentElement,{attributeFilter:['class']});
+  document.addEventListener('visibilitychange',sync);
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;sync();
+  }).observe(panel);
+  paint(0);
+  sync();
+})();
 // Fundo de partículas e explosões de luz.
 (()=>{
   const canvas=document.getElementById('particles'), ctx=canvas.getContext('2d');
