@@ -14,14 +14,19 @@ footer{padding-bottom:50px} @media(max-width:680px){article{grid-template-column
 html{--rim:clamp(4px,.65vw,10px);scroll-padding-block:12px;background:#000}
 body{position:relative;min-height:100vh}
 body::after{content:"";position:absolute;pointer-events:none;z-index:100;inset:0;box-sizing:border-box;border:var(--rim) solid #000;border-radius:clamp(13px,1.6vw,26px);box-shadow:inset 0 0 0 1px #4073a966,inset 0 0 12px 2px #0009}
-</style>
-<header><small>⚛ MELODIAS SOFTWARE</small><a href="./">← Voltar ao site</a></header>
+h1 span{background:linear-gradient(110deg,#87f9ff,#479fff);background-clip:text;color:transparent}button{min-height:42px}button:focus-visible,a:focus-visible{outline:2px solid #65eed6;outline-offset:3px}section{border-radius:18px;background:linear-gradient(125deg,#102645ee,#081425ef)}header small{color:#86daff;letter-spacing:2px}</style>
+<header><small><svg style="position:static;width:28px;vertical-align:middle;opacity:1" viewBox="0 0 200 200" aria-hidden="true" stroke="#55baff" stroke-width="3.5" fill="none">
+<circle cx="100" cy="100" r="91" stroke-dasharray="2 6" opacity=".48"/>
+<ellipse cx="100" cy="100" rx="86" ry="31"/><ellipse cx="100" cy="100" rx="86" ry="31" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="86" ry="31" transform="rotate(-60 100 100)"/>
+<circle cx="100" cy="100" r="12" fill="#60f3db"/><circle cx="186" cy="100" r="4" fill="#fff"/></svg> MELODIAS SOFTWARE</small><a href="./">← Voltar ao site</a></header>
 <main><small>QUANTUM POWER · GENESIS 2030</small>
 <h1>Histórico de <span>versões</span></h1>
 <p>Dos dois botões da versão 1.5 ao monitor de energia da 2.0. Explore as mudanças, da mais recente à primeira.</p>
-<p>A RC 3.3 segue em testes. <a href="./#baixar">Baixar a versão pública 1.5</a></p>
+<p><a href="lancamento.html">A RC 3.5 está em testes.</a> <a href="./#baixar">Baixar a versão pública 1.5</a></p>
 <nav aria-label="Filtrar por fase"><button aria-pressed="true">Todas</button><button aria-pressed="false">RC</button><button aria-pressed="false">Beta</button><button aria-pressed="false">Alpha</button><button aria-pressed="false">Origens</button></nav>
 <div id="count" role="status"></div>
+<article data-phase="RC"><div>RC 3.5</div><section><h2>Seis perfis à vista</h2><p>Uma barra azul destaca a atividade selecionada. Ao manter o cursor sobre um controle por quatro segundos, uma dica explica como usá-lo.</p></section></article>
+<article data-phase="RC"><div>RC 3.4</div><section><h2>Consumo por atividade</h2><p>Chegaram os seis perfis, a classificação automática, a correção de sessões e a comparação mensal com exportação em CSV.</p></section></article>
 <article data-phase="RC"><div>RC 3.3</div><section><h2>Recuperação do histórico</h2><p>A gravação passou a usar transações. O diagnóstico portátil ganhou retomada por segmentos e o painel passou a aceitar diferentes ritmos de coleta. O fechamento também passou a cancelar ações pendentes.</p></section></article>
 <article data-phase="RC"><div>RC 3.2</div><section><h2>Tempo medido com mais clareza</h2><p>O histórico separou períodos com leituras das lacunas. Chegaram o volume ambiente independente, registros de planos de energia e diagnósticos de abertura duplicada.</p></section></article>
 <article data-phase="RC"><div>RC 3.1</div><section><h2>Leitura em unidades externas</h2><p>A seleção de arquivos com horários empatados em exFAT foi revista. O aplicativo passou a lidar melhor com datas inválidas e preferências danificadas.</p></section></article>
