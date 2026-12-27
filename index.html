@@ -84,9 +84,10 @@ figcaption span::before{content:"";display:inline-block;width:7px;height:7px;bor
 @media(max-width:380px){figcaption{font-size:11px}.charts{gap:6px}.charts>div{padding:6px}.charts strong{font-size:11px}}
 .hero>div:first-child,.section>h2,.section>p,.settings{text-shadow:0 1px 4px #050711,0 0 10px #050711,0 0 18px #050711}
 
-/* Moldura preta com cantos internos arredondados. */
-html{--rim:clamp(5px,.75vw,12px);scroll-padding-block:calc(var(--rim) + 10px)}
-body::after{content:"";position:fixed;pointer-events:none;z-index:100;inset:var(--rim);border-radius:clamp(13px,1.6vw,26px);box-shadow:0 0 0 36px #000,inset 0 0 0 1px #4073a966,inset 0 0 16px 3px #000a}
+/* A moldura acompanha o documento inteiro, inclusive no navegador móvel. */
+html{--rim:clamp(4px,.65vw,10px);scroll-padding-block:12px;background:#000}
+body{position:relative;min-height:100vh}
+body::after{content:"";position:absolute;pointer-events:none;z-index:100;inset:0;box-sizing:border-box;border:var(--rim) solid #000;border-radius:clamp(13px,1.6vw,26px);box-shadow:inset 0 0 0 1px #4073a966,inset 0 0 12px 2px #0009}
 figure,.feature,.old,.bill{outline:2px solid #010309;outline-offset:0}
 </style>
 </head>
