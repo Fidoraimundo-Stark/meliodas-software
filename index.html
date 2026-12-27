@@ -47,6 +47,33 @@ html.quiet *,html.quiet *::before{animation:none!important;transition:none!impor
 .download-count{display:flex;justify-content:center;align-items:center;gap:7px;margin:4px 0 10px;color:#a9c8e9;font-size:14px;font-variant-numeric:tabular-nums}
 .download-count strong{color:#55e5cd;font-size:18px}
 .download-count svg{color:#55e5cd}
+ 
+#calculadora{scroll-margin-top:16px;margin-bottom:40px}
+#calculadora h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;margin:12px 0}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,56px);margin-top:26px}
+.settings,.bill{min-width:0}
+.settings label{display:block;font-size:16px;font-weight:600}
+.settings small,.bill small{color:#a9c3de;font-size:14px;line-height:1.5}
+.field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0}
+.field:first-child{margin-top:0}
+.unit{display:flex;flex-shrink:0;gap:8px;align-items:center;border:1px solid #325a85;border-radius:12px;background:#0b1628;color:#94cfff;padding:12px}
+.unit:focus-within{outline:2px solid #7ff;outline-offset:2px}
+.unit input{width:8ch;min-width:0;padding:0;color:white;background:none;border:0;outline:none;font:600 18px "Segoe UI",Arial,sans-serif;text-align:right}
+.unit:has([aria-invalid=true]){border-color:#ff9e88}
+#hours-range{width:100%;margin:0;accent-color:#51ceff;cursor:pointer}
+.ticks{display:flex;justify-content:space-between;color:#a9c3de;font-size:13px}
+#calc-error{margin:0;color:#ffb49d;font-size:15px}
+#example-reset{background:none;border:0;color:#8dd9ff;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:10px 0}
+.bill{background:radial-gradient(ellipse at top right,#12467877,transparent 74%),#0b1729;border:1px solid #275680;border-radius:20px;padding:clamp(16px,3vw,32px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bill h3{font-weight:500;color:#c1ddff;margin:0 0 6px;font-size:17px}
+#money30{display:block;font-size:clamp(30px,4vw,52px);color:#55e5cd;letter-spacing:-.04em;line-height:1.2}
+#energy30{color:#c1ddff;display:block;margin:6px 0 20px}
+.bill-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 0;border-top:1px solid #24405e}
+.bill-row div{display:grid;gap:3px}
+.bill-row strong{font-size:20px}
+#calc-note{margin:10px 0 0;font-size:14px}
+@media(max-width:900px){.sim{grid-template-columns:1fr}}
+@media(max-width:500px){.field{align-items:stretch;flex-direction:column;gap:6px}.unit input{flex:1;text-align:left}.unit{padding:10px}.settings small{font-size:13px}}
 </style>
 </head>
 <body>
@@ -59,7 +86,7 @@ html.quiet *,html.quiet *::before{animation:none!important;transition:none!impor
 <h1>Quantum<br>Power <span>2.0</span></h1>
 <p class="lead">Acompanhe a potência e a temperatura da CPU e da GPU. Veja como o uso do seu PC muda a estimativa da conta de luz.</p>
 <p>A versão 2.0 ainda não está disponível para download.</p>
-<div class="actions"><a class="primary" href="#recursos">Conhecer a versão 2.0 ↓</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/GUIA.md">Ler o guia ↗</a></div></div>
+<div class="actions"><a class="primary" href="#calculadora">Calcular meu gasto ↓</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/GUIA.md">Ler o guia ↗</a></div></div>
 <figure><figcaption><b>Prévia do painel</b><span>Dados de exemplo</span></figcaption>
 <div class="summary"><div class="ring"><strong>76 W</strong><small>Sistema estimado</small></div><p>Carga estimada da fonte<b>8,9% de 850 W</b>CPU 35 °C · GPU 39 °C</p></div>
 <div class="charts"><div style="color:#51ceff"><b>CPU</b><strong>22 W</strong><svg viewBox="0 0 200 58" aria-hidden="true"><defs><linearGradient id="g0" x2="0" y2="1"><stop stop-color="#51ceff" stop-opacity=".35"/><stop offset="1" stop-color="#51ceff" stop-opacity="0"/></linearGradient></defs><path d="M0 14H200M0 34H200M0 54H200" stroke="#273c56" stroke-dasharray="3 4"/><polygon points="0,58 0,46 17,39 27,43 40,14 51,33 64,29 78,42 95,20 110,38 130,41 145,34 161,9 174,28 188,31 200,25 200,58" fill="url(#g0)"/><polyline points="0,46 17,39 27,43 40,14 51,33 64,29 78,42 95,20 110,38 130,41 145,34 161,9 174,28 188,31 200,25" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
@@ -71,6 +98,31 @@ html.quiet *,html.quiet *::before{animation:none!important;transition:none!impor
 <div class="features"><article class="feature"><svg aria-hidden="true" class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 13h5l3-9 4 16 3-7h5"/></svg><h3>Sensores</h3><p>Compare as leituras de CPU e GPU nos gráficos dos últimos 60 segundos. Os dados dependem do hardware.</p></article>
 <article class="feature"><svg aria-hidden="true" class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 11-13h-8z"/></svg><h3>Consumo estimado</h3><p>Some os demais componentes e informe a eficiência da fonte para estimar a potência na tomada.</p></article>
 <article class="feature"><svg aria-hidden="true" class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 3v18h18M7 17v-5m5 5V6m5 11V9"/></svg><h3>Histórico e custos</h3><p>Consulte os períodos com leituras válidas, exporte o histórico em CSV e use sua tarifa para estimar o custo.</p></article></div></section>
+<section class="section" id="calculadora" aria-labelledby="calc-heading">
+<div class="eyebrow">CALCULADORA DE ENERGIA</div>
+<h2 id="calc-heading">Quanto custa manter seu PC ligado?</h2>
+<p>Altere os valores do exemplo para simular seu uso. O cálculo acontece neste dispositivo.</p>
+<div class="sim">
+<div class="settings">
+<div class="field"><div><label for="watts">Potência média na tomada</label><small id="watts-tip">Use a média em uso. A potência nominal da fonte indica a capacidade máxima.</small></div>
+<div class="unit"><input id="watts" type="text" inputmode="decimal" value="87,4" maxlength="12" aria-describedby="watts-tip calc-error" aria-label="Potência média na tomada em watts">W</div></div>
+<div class="field"><div><label for="rate">Tarifa de energia</label><small id="rate-tip">Consulte o valor do kWh na conta de luz.</small></div>
+<div class="unit"><input id="rate" type="text" inputmode="decimal" value="0,90" maxlength="12" aria-describedby="rate-tip calc-error" aria-label="Tarifa de energia em reais por kWh">R$/kWh</div></div>
+<div class="field"><label for="hours">Horas de uso por dia</label><div class="unit"><input id="hours" type="text" inputmode="decimal" value="8" maxlength="6" aria-describedby="calc-error">h</div></div>
+<input type="range" min="0" max="24" step="0.25" value="8" id="hours-range" aria-label="Ajustar horas por dia em intervalos de 15 minutos">
+<div class="ticks" aria-hidden="true"><span>0 h</span><span>12 h</span><span>24 h</span></div>
+<p role="alert" id="calc-error"></p>
+<button type="button" id="example-reset">Restaurar exemplo</button>
+</div>
+<div class="bill" aria-live="polite" aria-atomic="true">
+<h3>Custo estimado em 30 dias</h3>
+<strong id="money30">—</strong><span id="energy30">—</span>
+<div class="bill-row"><div>Por dia<small id="energy1">—</small></div><strong id="money1">—</strong></div>
+<div class="bill-row"><div>Por ano · 365 dias<small id="energy365">—</small></div><strong id="money365">—</strong></div>
+<p id="calc-note">A estimativa considera o mesmo uso e a mesma tarifa todos os dias. Não inclui cobranças fixas.</p>
+</div></div>
+<noscript>Ative o JavaScript para usar a calculadora.</noscript>
+</section>
 <section class="old" id="baixar"><div><div class="eyebrow">VERSÃO DISPONÍVEL</div><h2>Quantum Power 1.5</h2><p>Desligue ou reinicie o PC. Esta versão não inclui o monitoramento da 2.0.</p><p>Windows 10 e 11 · 64 bits · Compatibilidade em testes</p></div>
 <aside><a class="download" id="download" href="https://github.com/fidoraimundo-stark/meliodas-software/releases/download/v1.5/LIGA_DESLIGA4.exe">↓ Baixar versão 1.5 (.exe)</a>
 <div class="download-count" aria-live="polite" aria-atomic="true" title="Downloads do instalador 1.5 no GitHub, incluindo repetições">
@@ -80,6 +132,37 @@ html.quiet *,html.quiet *::before{animation:none!important;transition:none!impor
 <p class="status" id="status" aria-live="polite"></p></main>
 <footer><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/VERSOES.md">Histórico de versões</a> · <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/blob/docs/quantum-power-2-rc33/quantum-power/SUPORTE.md">Relatar um problema</a><br>“Não acompanhe o futuro. Construa-o.”<br>© 2026 Meliodas Software · Genesis 2030</footer>
 <script>
+// Projeções calculadas localmente com o consumo médio na tomada.
+(()=>{
+  const get=id=>document.getElementById(id);
+  const fields=['watts','rate','hours'].map(get), slider=get('hours-range');
+  const reais=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+  const kwh=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:3});
+  const messages=['Digite a potência em W, sem separador de milhar.','Digite uma tarifa válida, como 0,90.','Informe de 0 a 24 horas por dia.'];
+  function calculate(){
+    let error='';
+    const [watts,rate,hours]=fields.map((el,i)=>{
+      const raw=el.value.trim();
+      const v=/^(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(raw)?Number(raw.replace(',','.')):NaN;
+      const bad=!Number.isFinite(v)||(i===2&&v>24);
+      el.setAttribute('aria-invalid',String(bad));
+      if(bad&&!error)error=messages[i];
+      return v;
+    });
+    if(hours>=0&&hours<=24)slider.value=hours;
+    get('calc-error').textContent=error;
+    for(const days of [1,30,365]){
+      const energy=watts*hours*days/1000;
+      get('energy'+days).textContent=error?'—':(energy>0&&energy<.001?'< 0,001':kwh.format(energy))+' kWh';
+      get('money'+days).textContent=error?'—':reais.format(energy*rate);
+    }
+  }
+  fields.forEach(el=>el.addEventListener('input',calculate));
+  slider.addEventListener('input',()=>{fields[2].value=slider.value.replace('.',',');calculate();});
+  get('example-reset').addEventListener('click',()=>{fields.forEach(el=>el.value=el.defaultValue);calculate();});
+  calculate();
+})();
+
 // Brisa suave • ruído estéreo filtrado, sem osciladores tonais.
 let ac, windBuffer, active=null, enabled=false, lastWind=-Infinity;
 const audio=document.getElementById('audio'),status=document.getElementById('status');
