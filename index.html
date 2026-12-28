@@ -580,7 +580,7 @@ let clickLock=0;const download=document.getElementById('download');download.addE
       atom:i%4===0,until:0,size:random(5,10),phase:random(0,6.28),color:i%3?'#59c9ff':'#998aff',
       x:Math.random()*w,y:Math.random()*h,vx:random(-25,25),vy:random(-25,25)
     }));
-    waves.length=0; next=performance.now()+550;
+    touch=null; next=performance.now()+550;
     paint(0,0);
   }
   function glow(layer,x,y,r,alpha){
@@ -596,41 +596,19 @@ let clickLock=0;const download=document.getElementById('download');download.addE
     for(const p of dots){
       const distance=Math.hypot(p.x-x,p.y-y);
       if(distance>radius||(!manual&&p.until>now))continue;
-      p.start=manual ? now+1150*(1-(1-distance/radius)**.625)-155 : now+distance*4;
-      p.duration=manual?440:1350;
+      p.start=now+distance*(manual?1.9:4);
+      p.duration=manual?630:1350;
       p.until=p.start+p.duration;
       p.gain=(manual?1:.56)*(1-distance/radius)**.6;
     }
     next=now+random(3400,5300);
   }
-  const waves=[];
-  function shockwave(now,{x,y,start,radius}){
-    const t=(now-start)/1150;
-    if(t<=0||t>=1)return;
-    const r=radius*(1-(1-t)**1.6);
-    const band=Math.min(r,14+r*.085);
-    const g=front.createRadialGradient(x,y,r-band,x,y,r+band*.5);
-    g.addColorStop(0,'rgba(12,73,255,0)');
-    g.addColorStop(.32,'rgba(15,82,255,.09)');
-    g.addColorStop(.54,'rgba(17,111,255,.26)');
-    g.addColorStop(.63,'rgba(56,168,255,.31)');
-    g.addColorStop(.667,'rgba(122,232,255,.52)');
-    g.addColorStop(.71,'rgba(59,182,255,.18)');
-    g.addColorStop(1,'rgba(12,93,255,0)');
-    front.save();
-    front.globalAlpha=Math.min(1,t*12)*(1-t)**1.35;
-    front.fillStyle=g;
-    const edge=r+band*.5;
-    front.fillRect(x-edge,y-edge,2*edge,2*edge);
-    front.restore();
-  }
+  let touch=null;
   document.addEventListener('click',e=>{
     if(paused||!e.detail||e.target.closest('#motion'))return;
     const now=performance.now();
-    const x=e.clientX,y=e.clientY;
-    if(waves.length>=3)waves.shift();
-    waves.push({x,y,start:now,radius:Math.min(w*.66,360)});
-    pulse(now,x,y,true);
+    touch={x:e.clientX,y:e.clientY,start:now};
+    pulse(now,touch.x,touch.y,true);
   });
   function paint(now,dt){
     ctx.clearRect(0,0,w,h);
@@ -664,8 +642,11 @@ let clickLock=0;const download=document.getElementById('download');download.addE
       const origin=dots[4*Math.floor(Math.random()*Math.ceil(dots.length/4))];
       pulse(now,origin.x,origin.y,false);
     }
-    while(waves.length && now-waves[0].start>=1150)waves.shift();
-    for(const wave of waves)shockwave(now,wave);
+    if(touch){
+      const t=Math.max(0,(now-touch.start)/650);
+      if(t>=1)touch=null;
+      else glow(front,touch.x,touch.y,32+76*t,.32*Math.sin(Math.PI*t)**2);
+    }
   }
   function draw(now){
     if(now-last>=32){paint(now,Math.min(.06,(now-last)/1000));last=now;}
@@ -675,7 +656,7 @@ let clickLock=0;const download=document.getElementById('download');download.addE
     cancelAnimationFrame(frame);
     motion.textContent=paused?'Ativar efeitos':'Pausar efeitos';
     document.documentElement.classList.toggle('quiet',paused);
-    waves.length=0;for(const p of dots)p.until=0;last=performance.now();next=last+450;
+    touch=null;for(const p of dots)p.until=0;last=performance.now();next=last+450;
     if(paused)paint(0,0);
     else if(!document.hidden)frame=requestAnimationFrame(draw);
   }
