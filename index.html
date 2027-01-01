@@ -179,6 +179,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .beta-guide li::marker{color:#76d7ff;font-weight:700}.beta-guide a{overflow-wrap:anywhere}
 .beta-guide .beta-note{padding:15px 17px;border-left:3px solid #6bf3dc;border-radius:0 10px 10px 0;background:#0d2639;color:#cfe6f7}
 @media(max-width:550px){.beta-grid{grid-template-columns:1fr}.beta-guide-card{padding:13px}.beta-guide li{font-size:14px}.download-thanks{font-size:13px}}
+
+/* Contador público do instalador da Beta */
+.download-counter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 0;padding:12px 16px;border:1px solid #345a7c;border-radius:12px;background:linear-gradient(110deg,#102940dc,#0b1628);max-width:440px;text-align:left}
+.download-counter .counter-icon{color:#78d9ff;display:grid;place-items:center;flex:0 0 32px}.download-counter .counter-icon svg{width:25px;height:25px}
+.download-counter strong{display:block;color:#8cead9;font-size:25px;line-height:1.15;font-variant-numeric:tabular-nums}.download-counter .counter-label{display:block;color:#c7e1f7;font-size:13px;margin-top:3px}.download-counter .counter-source{color:#a7c0da;font-size:11px;line-height:1.4;flex-basis:100%;margin:0}.download-counter .counter-source a{color:#89d7ff}
+@media(max-width:550px){.download-counter{padding:10px 13px;margin-top:12px}.download-counter strong{font-size:22px}}
 </style>
 </head>
 <body>
@@ -199,6 +205,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 <h1>Quantum <br>Power <span>2.0</span></h1>
 <p class="lead">Quanto custa uma partida no seu PC? Explore seis perfis de uso e descubra como o tempo de jogo muda a conta de luz.</p>
 <div class="actions"><a class="primary" href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/download/v2.0.0-beta.1/QuantumPower_2_0_Public_Beta_1_Setup.exe">Baixar Beta grátis ↓</a><a href="#lancamento">Instruções</a><a href="#simulador">Testar o painel</a><a href="#calculadora">Calculadora</a><a href="#recursos">Galeria</a></div>
+<div class="download-counter">
+<span class="counter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+<div><strong id="beta-download-count" aria-live="polite" aria-atomic="true">—</strong><span class="counter-label">Downloads do instalador · Public Beta 1</span></div>
+<p class="counter-source" id="beta-download-status">Consultando o <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/tag/v2.0.0-beta.1">GitHub</a>…</p>
+<noscript><small class="counter-source">Ative o JavaScript para consultar o contador.</small></noscript>
+</div>
 <p class="download-thanks">Obrigado por baixar e testar o Quantum Power 2.0! Cada download e cada sugestão nos ajudam a construir o futuro da Meliodas Software.</p>
 <p class="caption">Pré-release experimental · Windows 10/11 x64 · 13,3 MB. Assinatura digital própria pendente. <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/tag/v2.0.0-beta.1">Ver versão oficial no GitHub ↗</a></p></div>
 <figure id="simulador"><figcaption><b>Simulador de uso</b><span>Dados simulados</span></figcaption>
@@ -722,6 +734,31 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSound()
   resize();sync();
 })();
 
+</script>
+<script>
+(function(){
+  "use strict";
+  const count=document.getElementById("beta-download-count");
+  const status=document.getElementById("beta-download-status");
+  if(!count||!status)return;
+  const endpoint="https://api.github.com/repos/Fidoraimundo-Stark/meliodas-software/releases/tags/v2.0.0-beta.1";
+  const filename="QuantumPower_2_0_Public_Beta_1_Setup.exe";
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),8000);
+  fetch(endpoint,{credentials:"omit",cache:"no-store",signal:controller.signal})
+    .then(response=>{if(!response.ok)throw new Error("GitHub indisponível");return response.json();})
+    .then(release=>{
+      const asset=Array.isArray(release.assets)&&release.assets.find(item=>item.name===filename);
+      if(!asset||!Number.isSafeInteger(asset.download_count)||asset.download_count<0)throw new Error("Contagem indisponível");
+      count.textContent=new Intl.NumberFormat("pt-BR").format(asset.download_count);
+      status.textContent="Fonte: GitHub Releases · total registrado, não usuários únicos. Atualizado ao abrir a página.";
+    })
+    .catch(()=>{
+      count.textContent="—";
+      status.textContent="Contagem temporariamente indisponível. Tente novamente mais tarde.";
+    })
+    .finally(()=>clearTimeout(timer));
+})();
 </script>
 </body>
 </html>
