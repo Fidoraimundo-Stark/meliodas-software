@@ -175,7 +175,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 <circle cx="100" cy="100" r="91" stroke-dasharray="2 6" opacity=".48"/>
 <ellipse cx="100" cy="100" rx="86" ry="31"/><ellipse cx="100" cy="100" rx="86" ry="31" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="86" ry="31" transform="rotate(-60 100 100)"/>
 <circle cx="100" cy="100" r="12" fill="#60f3db"/><circle cx="186" cy="100" r="4" fill="#fff"/></svg></div><strong>MELODIAS SOFTWARE</strong></div>
-<button class="audio" id="motion" type="button">Pausar efeitos</button><nav aria-label="Menu"><a href="versoes.html" target="_blank" rel="noopener" aria-label="Versões (abre em nova aba)">Versões</a><a href="lancamento.html">Novidades</a><a href="#faq">Suporte</a><button class="audio" id="audio" title="Brisa e piano suave" aria-pressed="false">🔇 Ativar áudio</button></nav></header>
+<button class="audio" id="motion" type="button">Pausar efeitos</button><nav aria-label="Menu"><a href="versoes.html" target="_blank" rel="noopener" aria-label="Versões (abre em nova aba)">Versões</a><a href="lancamento.html">Novidades</a><a href="#faq">Suporte</a></nav></header>
 <main>
 <section class="hero">
 <svg class="orbit-art" viewBox="0 0 900 620" aria-hidden="true" fill="none">
@@ -320,8 +320,8 @@ function pianoTouch(bus,when,duration,kind){
     osc.start(start);osc.stop(end+.01);
   }
 }
-let ac, windBuffer, active=null, enabled=false, lastWind=-Infinity;
-const audio=document.getElementById('audio'),status=document.getElementById('status');
+let ac, windBuffer, active=null, enabled=true, lastWind=-Infinity;
+const status=document.getElementById('status');
 const breezes={
   4:[2.35,.62,390,.17], // botão
   5:[1.95,.53,335,.14], // cartões
@@ -378,27 +378,34 @@ function play(n){
   pianoTouch(fade,t,duration-.14,n);
   source.start(t,Math.random()*.5,duration);
 }
-audio.addEventListener('click',async()=>{
-  audio.disabled=true;
+let audioStarted=false;
+
+async function startAudio(){
   try{
-    if(!enabled){
-      ac=ac||new(window.AudioContext||window.webkitAudioContext)();
-      await ac.resume();
-      enabled=true;
-      lastWind=-Infinity;
-      play(4);
-    }else{
-      enabled=false;
-      stopSound();
-    }
-    audio.textContent=enabled?'🔊 Desativar áudio':'🔇 Ativar áudio';
-    audio.setAttribute('aria-pressed',String(enabled));
-    status.textContent=enabled?'Brisa com piano ativada.':'Áudio desativado.';
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass)return;
+
+    ac=ac||new AudioContextClass();
+    if(ac.state==='suspended')await ac.resume();
+
+    if(ac.state!=='running'||audioStarted)return;
+
+    lastWind=-Infinity;
+    play(4);
+    audioStarted=true;
+
+    document.removeEventListener('click',startAudio,true);
+    document.removeEventListener('keydown',startAudio,true);
+    status.textContent='Áudio ativado.';
   }catch(e){
-    enabled=false;
-    status.textContent='Áudio indisponível neste navegador.';
-  }finally{audio.disabled=false;}
-});
+    if(!audioStarted)
+      status.textContent='Não foi possível iniciar o áudio.';
+  }
+}
+
+document.addEventListener('click',startAudio,true);
+document.addEventListener('keydown',startAudio,true);
+startAudio();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSound();});
 
 (()=>{
@@ -431,7 +438,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSound()
  }
  const notes=['Navegação, vídeos e documentos.','Maior carga de GPU durante as partidas.','Exemplo de exportação de vídeo usando a CPU.','Carga sustentada na GPU. Para uso contínuo, ajuste a calculadora para 24 h.','Defina a potência da CPU e da GPU nos controles.','A demonstração alterna entre tarefas. O site não lê seu computador.'];
  document.querySelectorAll('.modes button').forEach((el,i)=>el.dataset.tip=notes[i]);
- Object.entries({'simulate-cost':'Usa a média das últimas amostras simuladas na tomada.','watts':'Informe a potência média na tomada, não a capacidade da fonte.','rate':'Use a tarifa por kWh da sua conta de energia.','hours':'Informe de 0 a 24 horas de uso diário.','motion':'Controle os gráficos animados, átomos e explosões.','audio':'Ative ou desligue o som ambiente de vento e piano.'}).forEach(([id,msg])=>$(id).dataset.tip=msg);
+ Object.entries({'simulate-cost':'Usa a média das últimas amostras simuladas na tomada.','watts':'Informe a potência média na tomada, não a capacidade da fonte.','rate':'Use a tarifa por kWh da sua conta de energia.','hours':'Informe de 0 a 24 horas de uso diário.','motion':'Controle os gráficos animados, átomos e explosões.'}).forEach(([id,msg])=>$(id).dataset.tip=msg);
  document.querySelectorAll('[data-tip]').forEach(el=>{
    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(el,4000)});
    el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))show(el,4000)});
