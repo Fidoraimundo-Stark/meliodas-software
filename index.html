@@ -167,6 +167,18 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .mark{display:grid;place-items:center}.mark svg{width:95%;filter:drop-shadow(0 0 5px #39afff66)}#recursos{padding-bottom:38px}.modes button{min-height:43px}#faq summary{display:flex;justify-content:space-between;gap:16px}
 @media(min-width:901px) and (max-width:1050px){.hero{gap:3%;grid-template-columns:.9fr 1.1fr}.modes button{font-size:13px}.summary{gap:4%}}
+/* Guia da Public Beta */
+.download-thanks{font-size:14px;color:#8cead9!important;line-height:1.6;margin:15px 0 0}
+.beta-guide{margin:28px 0 0;border-top:1px solid #335775;padding-top:24px}
+.beta-guide h3{font-size:clamp(19px,2vw,24px);color:#e0efff;margin:22px 0 10px;line-height:1.25}
+.beta-guide>p{max-width:78ch}
+.beta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0 24px}
+.beta-guide-card{border:1px solid #294765;background:#081525ba;border-radius:14px;padding:16px;min-width:0}
+.beta-guide-card h4{font-size:16px;color:#76d7ff;margin:0 0 6px}.beta-guide-card p{font-size:14px;margin:0;line-height:1.6}
+.beta-guide ol{padding-left:24px;margin:12px 0 24px;color:#c3d6ed;line-height:1.65}.beta-guide li{padding-left:4px;margin:9px 0;overflow-wrap:anywhere}
+.beta-guide li::marker{color:#76d7ff;font-weight:700}.beta-guide a{overflow-wrap:anywhere}
+.beta-guide .beta-note{padding:15px 17px;border-left:3px solid #6bf3dc;border-radius:0 10px 10px 0;background:#0d2639;color:#cfe6f7}
+@media(max-width:550px){.beta-grid{grid-template-columns:1fr}.beta-guide-card{padding:13px}.beta-guide li{font-size:14px}.download-thanks{font-size:13px}}
 </style>
 </head>
 <body>
@@ -187,6 +199,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 <h1>Quantum <br>Power <span>2.0</span></h1>
 <p class="lead">Quanto custa uma partida no seu PC? Explore seis perfis de uso e descubra como o tempo de jogo muda a conta de luz.</p>
 <div class="actions"><a class="primary" href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/download/v2.0.0-beta.1/QuantumPower_2_0_Public_Beta_1_Setup.exe">Baixar Beta grátis ↓</a><a href="#lancamento">Instruções</a><a href="#simulador">Testar o painel</a><a href="#calculadora">Calculadora</a><a href="#recursos">Galeria</a></div>
+<p class="download-thanks">Obrigado por baixar e testar o Quantum Power 2.0! Cada download e cada sugestão nos ajudam a construir o futuro da Meliodas Software.</p>
 <p class="caption">Pré-release experimental · Windows 10/11 x64 · 13,3 MB. Assinatura digital própria pendente. <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/tag/v2.0.0-beta.1">Ver versão oficial no GitHub ↗</a></p></div>
 <figure id="simulador"><figcaption><b>Simulador de uso</b><span>Dados simulados</span></figcaption>
 <div class="modes" role="group" aria-label="Perfil de uso simulado"><button aria-pressed="true">Uso leve</button><button aria-pressed="false">Jogos</button><button aria-pressed="false">Renderização</button><button aria-pressed="false">Mineração</button><button aria-pressed="false">Personalizado</button><button aria-pressed="false">Automático</button></div>
@@ -243,7 +256,43 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 <h2>Quantum Power 2.0 Public Beta 1</h2><p>Primeira pré-release pública. Explore os seis perfis inteligentes, gráficos, estimativas de consumo e histórico local.</p>
 <div class="actions"><a class="primary" href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/download/v2.0.0-beta.1/QuantumPower_2_0_Public_Beta_1_Setup.exe">Baixar instalador ↓</a><a href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/tag/v2.0.0-beta.1">Release oficial ↗</a></div>
 <p>Windows 10/11 x64 atualizado, permissões administrativas e <a href="https://learn.microsoft.com/pt-br/cpp/windows/latest-supported-vc-redist">Microsoft Visual C++ Redistributable x64 oficial</a> (14.51.36247 ou superior). Para sensores adicionais, instale o <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases">LibreHardwareMonitor oficial</a> separadamente e ative Log Sensors.</p>
-<p>Beta destinada a instalações novas. Preserve seus backups. Assinatura digital própria pendente: mantenha as proteções do Windows ativas. Consulte <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/download/v2.0.0-beta.1/SHA256.txt">SHA-256</a> e <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/download/v2.0.0-beta.1/Documentacao-e-Licencas.zip">documentação e licenças</a> antes de instalar.</p></section>
+<p>Beta destinada a instalações novas. Preserve seus backups. Assinatura digital própria pendente: mantenha as proteções do Windows ativas. Consulte <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/download/v2.0.0-beta.1/SHA256.txt">SHA-256</a> e <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/download/v2.0.0-beta.1/Documentacao-e-Licencas.zip">documentação e licenças</a> antes de instalar.</p>
+<div class="beta-guide" id="guia-beta" aria-labelledby="guia-beta-titulo">
+<h2 id="guia-beta-titulo">Conheça o Quantum Power 2.0</h2>
+<p>O Quantum Power transforma leituras de hardware em informações para entender quanto seu computador consome, como o uso diário afeta a conta de energia e quais componentes estão disponíveis para monitoramento. A Public Beta 1 é gratuita e foi criada para receber avaliações em computadores reais antes da versão definitiva.</p>
+<h3>O que você pode acompanhar</h3>
+<div class="beta-grid">
+<article class="beta-guide-card"><h4>CPU e GPU</h4><p>Veja temperaturas, potência e a evolução das leituras nos gráficos quando os sensores estiverem disponíveis. As curvas permitem comparar períodos de uso leve e de maior atividade.</p></article>
+<article class="beta-guide-card"><h4>Sistema e tomada</h4><p>O sistema combina a potência dos componentes detectados com a estimativa das demais peças. A potência na tomada considera também a eficiência informada da fonte. São estimativas, não medições elétricas calibradas.</p></article>
+<article class="beta-guide-card"><h4>Consumo e custos</h4><p>Informe sua tarifa de energia em R$/kWh e os parâmetros de uso para visualizar estimativas de gastos. A projeção mensal varia conforme o tempo e a potência considerados.</p></article>
+<article class="beta-guide-card"><h4>Histórico e diagnósticos</h4><p>Acompanhe períodos registrados por atividade, cobertura da coleta e alertas disponíveis. As preferências e o histórico ficam no computador; relatórios podem ser compartilhados por escolha do usuário.</p></article>
+</div>
+<h3>Seis perfis inteligentes de atividade</h3>
+<p>Os perfis organizam a análise conforme a finalidade de uso. Alterar o perfil não aumenta automaticamente o FPS nem modifica a potência física do computador.</p>
+<div class="beta-grid">
+<article class="beta-guide-card"><h4>Uso leve</h4><p>Para navegar, estudar, assistir a vídeos e realizar tarefas comuns. Ajuda a observar o consumo em atividades cotidianas.</p></article>
+<article class="beta-guide-card"><h4>Jogos</h4><p>Para acompanhar as variações de potência e temperatura durante partidas e comparar o gasto estimado com outras atividades.</p></article>
+<article class="beta-guide-card"><h4>Renderização</h4><p>Para trabalhos que exigem processamento prolongado, como edição de vídeo e renderização 3D. Permite avaliar o consumo durante esses períodos.</p></article>
+<article class="beta-guide-card"><h4>Mineração</h4><p>Perfil manual voltado ao monitoramento do consumo contínuo. Não minera criptomoedas e não mede automaticamente uma fazenda inteira: outros equipamentos exigem monitoramento próprio.</p></article>
+<article class="beta-guide-card"><h4>Personalizado</h4><p>Para organizar atividades conforme sua rotina e utilizar parâmetros e limites adequados ao cenário escolhido.</p></article>
+<article class="beta-guide-card"><h4>Automático</h4><p>Estima a atividade com base nas leituras disponíveis. É uma classificação aproximada, não uma identificação garantida de qual programa está em execução.</p></article>
+</div>
+<h3>Como instalar e começar</h3>
+<ol>
+<li>Confira os requisitos: Windows 10/11 x64 atualizado e com suporte de segurança, permissões administrativas e Visual C++ Redistributable x64 oficial na versão 14.51.36247 ou superior.</li>
+<li>Instale o <a href="https://learn.microsoft.com/pt-br/cpp/windows/latest-supported-vc-redist">runtime oficial da Microsoft</a>, se necessário.</li>
+<li>Baixe o instalador nesta página ou na <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/tag/v2.0.0-beta.1">pré-release oficial</a>. Confira o SHA-256 e a documentação. Esta Beta não tem assinatura digital própria; mantenha as proteções do Windows ativas.</li>
+<li>Para obter sensores adicionais, baixe o <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases">LibreHardwareMonitor oficial</a> separadamente, abra-o e habilite <strong>Log Sensors</strong>. No Quantum Power, utilize Sensores → Ativar modo automático ou configure a pasta CSV e o intervalo de coleta.</li>
+<li>Informe a potência nominal e a eficiência da sua fonte, a estimativa dos demais componentes e a tarifa de energia da sua região. Escolha um perfil e acompanhe os resultados.</li>
+</ol>
+<h3>Como interpretar os resultados</h3>
+<p>Watts (W) representam potência em um momento; quilowatt-hora (kWh) representa energia acumulada. Por exemplo, uma potência constante estimada na tomada de 100 W durante 10 horas corresponde a 1 kWh. Multiplicando pela tarifa de energia, você obtém uma estimativa do custo variável. A conta real pode incluir impostos e outras cobranças.</p>
+<p class="beta-note"><strong>Importante:</strong> o simulador deste site usa dados ilustrativos e não lê o seu computador. Na aplicação, um valor N/D significa que a leitura não está disponível. Lacunas de aquisição não devem ser interpretadas como consumo zero. Os valores dependem do hardware, das permissões e dos parâmetros fornecidos.</p>
+<h3>Participe da evolução do projeto</h3>
+<p>Ao testar, observe se a instalação funciona, se os sensores aparecem, se os gráficos acompanham as mudanças de uso e se o encerramento ocorre normalmente. Utilize o formulário incluído na <a href="https://github.com/Fidoraimundo-Stark/meliodas-software/releases/download/v2.0.0-beta.1/Documentacao-e-Licencas.zip">documentação da Beta</a> para relatar problemas e sugestões. Não compartilhe senhas, credenciais ou informações pessoais presentes nos logs.</p>
+<p>A Beta é destinada a instalações novas e utiliza monitor externo opcional. Se já utiliza uma versão anterior, preserve seus backups e aguarde instruções de atualização. A versão Final com integração completa ainda não foi lançada.</p>
+</div>
+</section>
 
 <p class="status" id="status" aria-live="polite"></p><section id="faq" class="section"><div class="eyebrow">CENTRAL DE SUPORTE</div>
 <h2>Como podemos ajudar?</h2>
